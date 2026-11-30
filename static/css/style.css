@@ -610,6 +610,63 @@ select {
     line-height: 1.8;
 }
 
+/* 细节清单：穿搭 11 项 / 妆容 12 步 */
+.detail-title {
+    margin-top: 18px;
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+    font-size: 16px;
+    color: #223;
+}
+
+.detail-table {
+    margin-top: 10px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.detail-table th {
+    width: 110px;
+    font-weight: 600;
+    color: #334;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.detail-table td {
+    line-height: 1.8;
+    color: #445;
+}
+
+.detail-table tr:last-child th,
+.detail-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 避雷提醒单独标色 */
+.detail-table tr.row-avoid th {
+    background: #fdf0f2;
+    color: #b4425c;
+}
+
+.detail-table tr.row-avoid td {
+    background: #fff8f9;
+    color: #8a3a4c;
+}
+
+@media (max-width: 640px) {
+    .detail-table th {
+        width: 82px;
+        white-space: normal;
+    }
+    .detail-table th,
+    .detail-table td {
+        padding: 8px 10px;
+    }
+}
+
 /* 妆容筛选表单 */
 .makeup-filter {
     display: flex;
@@ -797,5 +854,344 @@ select {
 @media (max-width: 900px) {
     .spot-list {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================================
+   穿搭妆容板块：Ins 风配色
+   低饱和 · 柔和 · 干净，带轻微氛围光晕
+   ============================================================ */
+
+/* 该页整体：导航与容器一起柔化，避免与板块配色割裂 */
+.ins-body {
+    background: #faf7f3;
+}
+
+.ins-body .nav {
+    background: linear-gradient(90deg, #f8ede8 0%, #eef2f2 52%, #f4efe9 100%);
+    border-bottom: 1px solid #f0e6df;
+    padding: 15px 30px;
+}
+
+.ins-body .nav-brand {
+    color: #6a5d56;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+}
+
+.ins-body .nav-links a {
+    color: #7c716a;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.ins-body .nav-links a:hover {
+    color: #b08b7d;
+}
+
+.ins-body .nav-user {
+    color: #a3938a;
+}
+
+.ins-body .container {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    max-width: 960px;
+    margin: 30px auto 46px;
+}
+
+
+.ins-page {
+    /* 莫兰迪低饱和色板 */
+    --ins-bg: #faf7f3;
+    --ins-card: #fffdfb;
+    --ins-sand: #f4ede5;
+    --ins-blush: #ead4ce;
+    --ins-blush-soft: #f9f1ee;
+    --ins-mist: #dde5e8;
+    --ins-sage: #dee5d8;
+    --ins-clay: #bfa091;
+    --ins-clay-dark: #a8867a;
+    --ins-ink: #4f4a46;
+    --ins-ink-2: #8d857f;
+    --ins-line: #efe7df;
+
+    /* 奶油底 + 两处柔和光晕，制造氛围 */
+    background:
+        radial-gradient(680px 320px at 2% 0%, #fbeee8 0%, rgba(251, 238, 232, 0) 62%),
+        radial-gradient(560px 300px at 100% 6%, #eaf1f2 0%, rgba(234, 241, 242, 0) 58%),
+        var(--ins-bg);
+    border-radius: 20px;
+    padding: 30px 26px 34px;
+    color: var(--ins-ink);
+    font-family: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 标题：细字重 + 字距，留出呼吸感 */
+.ins-page h1 {
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--ins-ink);
+    margin-bottom: 22px;
+}
+
+.ins-page h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: var(--ins-ink);
+}
+
+/* 卡片：白底、大圆角、极浅描边与投影 */
+.ins-page .weather-card,
+.ins-page .makeup-card {
+    background: var(--ins-card);
+    border: 1px solid var(--ins-line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(178, 158, 146, 0.07);
+    padding: 24px 22px;
+    margin-bottom: 22px;
+}
+
+.ins-page .weather-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ins-ink-2);
+    letter-spacing: 1px;
+}
+
+/* 天气胶囊：四条低饱和色，弱对比 */
+.ins-page .weather-main {
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ins-page .badge {
+    background: var(--ins-blush-soft);
+    color: #9c7a6c;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    border: none;
+}
+
+.ins-page .weather-main .badge:nth-child(2) {
+    background: #e9f0f1;
+    color: #6e8a91;
+}
+
+.ins-page .weather-main .badge:nth-child(3) {
+    background: #eef2e9;
+    color: #7c8b6c;
+}
+
+.ins-page .weather-main .badge:nth-child(4) {
+    background: #f1edf2;
+    color: #857a8c;
+}
+
+.ins-page .weather-main .badge:nth-child(5) {
+    background: #f3efe6;
+    color: #8c8069;
+}
+
+/* 表单：半透明磨砂卡片，控件统一低饱和 */
+.ins-page .makeup-filter {
+    background: rgba(255, 253, 251, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--ins-line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    gap: 14px 18px;
+    margin: 0 0 24px;
+}
+
+.ins-page .makeup-filter label {
+    font-size: 13px;
+    color: var(--ins-ink-2);
+    letter-spacing: 0.4px;
+}
+
+.ins-page .makeup-filter select {
+    padding: 7px 12px;
+    border: 1px solid var(--ins-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ins-ink);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.ins-page .makeup-filter select:focus {
+    border-color: var(--ins-blush);
+}
+
+/* 按钮：陶土色柔和渐变，胶囊形 */
+.ins-page .makeup-filter button {
+    padding: 9px 24px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c9ab9d 0%, #b79587 100%);
+    color: #fffdfb;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(183, 149, 135, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ins-page .makeup-filter button:hover {
+    background: linear-gradient(135deg, #bfa091 0%, #a8867a 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 9px 20px rgba(183, 149, 135, 0.34);
+}
+
+/* 穿搭卡片：去掉粗色条，改用极淡暖底过渡 */
+.ins-page .outfit-card {
+    border-left: none;
+    background: linear-gradient(180deg, #fff9f5 0%, var(--ins-card) 46%);
+}
+
+.ins-page .outfit-card h2 {
+    color: var(--ins-ink);
+}
+
+/* 小标题：灰粉短竖线代替高饱和蓝 */
+.ins-page .detail-title {
+    border-left: 3px solid var(--ins-blush);
+    padding-left: 11px;
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #5a5350;
+}
+
+/* 明细表：去掉深灰表头，改成极淡燕麦底 */
+.ins-page .detail-table {
+    background: transparent;
+    margin-top: 12px;
+    font-size: 13.5px;
+}
+
+.ins-page .detail-table th,
+.ins-page .detail-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f5ede6;
+}
+
+.ins-page .detail-table th {
+    width: 118px;
+    background: transparent;
+    color: var(--ins-ink-2);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.ins-page .detail-table td {
+    color: #5c5551;
+    line-height: 1.9;
+}
+
+.ins-page .detail-table tbody tr:nth-child(odd) {
+    background: rgba(250, 246, 241, 0.5);
+}
+
+.ins-page .detail-table tr:last-child th,
+.ins-page .detail-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 避雷行：低饱和陶土粉，不用刺眼红 */
+.ins-page .detail-table tr.row-avoid {
+    background: var(--ins-blush-soft);
+}
+
+.ins-page .detail-table tr.row-avoid th {
+    background: transparent;
+    color: #b08578;
+}
+
+.ins-page .detail-table tr.row-avoid td {
+    background: transparent;
+    color: #8a6a60;
+}
+
+/* 图片：大圆角，缩略图选中态用灰粉描边 */
+.ins-page .makeup-img {
+    border-radius: 16px;
+    max-width: 340px;
+    height: 240px;
+    box-shadow: 0 8px 22px rgba(178, 158, 146, 0.12);
+}
+
+.ins-page .thumb {
+    border-radius: 10px;
+    border: 2px solid transparent;
+    opacity: 0.78;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.ins-page .thumb.active {
+    border-color: var(--ins-clay);
+    opacity: 1;
+}
+
+.ins-page .thumb:hover {
+    opacity: 1;
+}
+
+/* 提示条：浅米底 + 细竖线，像手写便签 */
+.ins-page .makeup-tips {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--ins-sand);
+    border-left: 3px solid var(--ins-blush);
+    border-radius: 0 12px 12px 0;
+    color: #6b625d;
+    font-size: 13.5px;
+    line-height: 1.9;
+}
+
+/* 天气兜底提示：柔和陶土，不用告警红 */
+.ins-page .route-empty {
+    margin-top: 14px;
+    color: #a8867a;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 640px) {
+    .ins-page {
+        padding: 20px 14px 24px;
+        border-radius: 16px;
+    }
+
+    .ins-page h1 {
+        font-size: 20px;
+        letter-spacing: 1.2px;
+    }
+
+    .ins-page .detail-table th {
+        width: 84px;
+        white-space: normal;
+        letter-spacing: 0.2px;
+    }
+
+    .ins-page .detail-table th,
+    .ins-page .detail-table td {
+        padding: 10px 10px;
+    }
+
+    .ins-page .makeup-img {
+        height: 200px;
     }
 }

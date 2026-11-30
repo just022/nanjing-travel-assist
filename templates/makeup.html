@@ -2,7 +2,10 @@
 
 {% block title %}穿搭妆容 - 出行辅助工具{% endblock %}
 
+{% block body_class %}ins-body{% endblock %}
+
 {% block content %}
+<div class="ins-page">
 <h1>天气穿搭 · 妆容推荐</h1>
 
 {% if weather %}
@@ -12,10 +15,17 @@
         <span class="badge">{{ weather.weather_text }}</span>
         <span class="badge">{{ weather.temperature }}℃</span>
         <span class="badge">湿度 {{ weather.humidity }}%</span>
+        {% if weather.wind_level %}
+        <span class="badge">{{ weather.wind_text }} {{ weather.wind_level }}</span>
+        {% else %}
         <span class="badge">风速 {{ weather.wind_speed }} km/h</span>
+        {% endif %}
+        {% if weather.high %}
+        <span class="badge">{{ weather.high }} / {{ weather.low }}</span>
+        {% endif %}
     </p>
     {% if weather.fallback %}
-    <p class="route-empty">实时天气接口暂不可用，当前为示例天气数据。</p>
+    <p class="route-empty">天气数据源暂时都不可用，当前为示例天气数据。</p>
     {% endif %}
 </div>
 {% else %}
@@ -68,7 +78,7 @@
     <button type="submit">生成推荐</button>
 </form>
 
-{# ===== 穿搭推荐 ===== #}
+{# ===== 穿搭推荐：11 项完整清单 ===== #}
 {% if outfit %}
 <div class="makeup-card outfit-card">
     <h2>👗 今日穿搭 <span class="badge">{{ gender }} · {{ outfit.style }} · {{ outfit.temp_band }} · {{ outfit.weather_label }}</span></h2>
@@ -91,21 +101,25 @@
     </div>
     {% endif %}
 
-    <table class="data-table">
+    <h3 class="detail-title">完整穿搭清单</h3>
+    <table class="data-table detail-table">
         <tbody>
-            <tr><th>上衣外套</th><td>{{ outfit.top }}</td></tr>
-            <tr><th>下装</th><td>{{ outfit.bottom }}</td></tr>
-            <tr><th>鞋履</th><td>{{ outfit.shoes }}</td></tr>
-            <tr><th>配色建议</th><td>{{ outfit.colors }}</td></tr>
+            {% for label, content in outfit.item_list %}
+            <tr{% if label == '避雷提醒' %} class="row-avoid"{% endif %}>
+                <th>{{ label }}</th>
+                <td>{{ content }}</td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
     <p class="makeup-tips">💡 {{ outfit.tips }}</p>
 </div>
 {% endif %}
 
-{# ===== 妆容推荐 ===== #}
+{# ===== 妆容推荐：12 步完整流程 ===== #}
 <div class="makeup-card">
-    <h2>💄 推荐妆容：{{ advice.style }} <span class="badge">{{ advice.scene }}</span></h2>
+    <h2>💄 推荐妆容：{{ advice.style }}
+        <span class="badge">{{ advice.scene }} · {{ advice.temp_band }}</span></h2>
 
     {% if advice.images %}
     <div class="makeup-gallery">
@@ -125,11 +139,15 @@
     </div>
     {% endif %}
 
-    <table class="data-table">
+    <h3 class="detail-title">完整上妆流程（12 步）</h3>
+    <table class="data-table detail-table">
         <tbody>
-            <tr><th>底妆</th><td>{{ advice.base }}</td></tr>
-            <tr><th>眼妆</th><td>{{ advice.eye }}</td></tr>
-            <tr><th>唇妆</th><td>{{ advice.lip }}</td></tr>
+            {% for label, content in advice.step_list %}
+            <tr{% if label == '⑫ 避雷提醒' %} class="row-avoid"{% endif %}>
+                <th>{{ label }}</th>
+                <td>{{ content }}</td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
     <p class="makeup-tips">💡 {{ advice.tips }}</p>
@@ -138,7 +156,7 @@
 <script>
 function switchMakeupImg(src, el) {
     document.getElementById('makeupMainImg').src = src;
-    document.querySelectorAll('.thumb').forEach(function (t) { t.classList.remove('active'); });
+    el.parentElement.querySelectorAll('.thumb').forEach(function (t) { t.classList.remove('active'); });
     el.classList.add('active');
 }
 function switchOutfitImg(src, el) {
@@ -147,4 +165,5 @@ function switchOutfitImg(src, el) {
     el.classList.add('active');
 }
 </script>
+</div>
 {% endblock %}

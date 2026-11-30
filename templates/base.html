@@ -6,7 +6,7 @@
     <title>{% block title %}出行辅助工具{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
     <!-- 导航栏 -->
     <nav class="nav">
         <div class="nav-brand">出行辅助工具</div>
