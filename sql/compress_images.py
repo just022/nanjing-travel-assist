@@ -1,57 +1,61 @@
-# 统一压缩 static/images 下的 JPG：限制长边、降质量、渐进式、去元数据
+# 全站图片分档压缩：小原图原样保留 / 场景大图 1920·q86 / 其余 1400·q82
+# 用法: python sql/compress_images.py [源目录]
+#   源目录为空时原地处理 static/images；否则从源目录重压并写入 static/images
 import os
 import io
+import sys
+import shutil
 from PIL import Image
 
-IMG_DIR = r"E:\byys\static\images"
-MAX_SIDE = 1400      # 长边上限，页面容器 960px，够 2x 屏
-QUALITY = 82
-MIN_BYTES = 120 * 1024   # 已小于 120KB 的再压缩收益有限，仅在尺寸超标时处理
+SRC_DIR = sys.argv[1] if len(sys.argv) > 1 else r"E:\byys\static\images"
+DST_DIR = r"E:\byys\static\images"
+
+BIG_SIDE, BIG_Q = 1920, 86        # 景点大图：详情页会放大展示
+SMALL_SIDE, SMALL_Q = 1400, 82    # 穿搭/妆容等卡片图
+KEEP_SIDE, KEEP_BYTES = 900, 700 * 1024   # 本来就不大，重编码只掉画质，原样保留
 
 total_old = total_new = 0
-changed = skipped = failed = 0
-rows = []
+kept = big = small = failed = 0
 
-for name in sorted(os.listdir(IMG_DIR)):
+for name in sorted(os.listdir(SRC_DIR)):
     if not name.lower().endswith((".jpg", ".jpeg")):
         continue
-    path = os.path.join(IMG_DIR, name)
-    old = os.path.getsize(path)
+    src = os.path.join(SRC_DIR, name)
+    dst = os.path.join(DST_DIR, name)
+    old = os.path.getsize(src)
     total_old += old
     try:
-        with Image.open(path) as im:
-            im = im.convert("RGB")
+        with Image.open(src) as im:
             w, h = im.size
-            long_side = max(w, h)
-            need_resize = long_side > MAX_SIDE
-            if old < MIN_BYTES and not need_resize:
+            if max(w, h) <= KEEP_SIDE and old <= KEEP_BYTES:
+                if os.path.abspath(src) != os.path.abspath(dst):
+                    shutil.copyfile(src, dst)
                 total_new += old
-                skipped += 1
+                kept += 1
                 continue
-            if need_resize:
-                scale = MAX_SIDE / long_side
+            im = im.convert("RGB")
+            is_card = name.startswith("outfit_") or name.startswith("makeup")
+            if (not is_card) and w >= 1600:
+                max_side, q = BIG_SIDE, BIG_Q
+                big += 1
+            else:
+                max_side, q = SMALL_SIDE, SMALL_Q
+                small += 1
+            if max(w, h) > max_side:
+                scale = max_side / max(w, h)
                 im = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
             buf = io.BytesIO()
-            im.save(buf, "JPEG", quality=QUALITY, optimize=True,
+            im.save(buf, "JPEG", quality=q, optimize=True,
                     progressive=True, subsampling=2)
             data = buf.getvalue()
-        if len(data) >= old * 0.92:      # 压不动就保留原图
-            total_new += old
-            skipped += 1
-            continue
-        with open(path, "wb") as f:
+        with open(dst, "wb") as f:
             f.write(data)
         total_new += len(data)
-        changed += 1
-        rows.append((name, old, len(data), f"{w}x{h}->{im.size[0]}x{im.size[1]}"))
     except Exception as e:
         total_new += old
         failed += 1
         print(f"FAIL {name}: {e}")
 
-print(f"处理: {changed} 压缩 / {skipped} 跳过 / {failed} 失败")
+print(f"保留原样 {kept} / 大图档 {big} / 常规档 {small} / 失败 {failed}")
 print(f"总体积: {total_old/1048576:.1f} MB -> {total_new/1048576:.1f} MB "
-      f"（压缩至 {total_new/total_old*100:.1f}%，省 {(total_old-total_new)/1048576:.1f} MB）")
-print("\n压缩最多的 8 张:")
-for n, o, nw, dim in sorted(rows, key=lambda r: r[1] - r[2], reverse=True)[:8]:
-    print(f"  {n:34s} {o/1024:7.0f}KB -> {nw/1024:6.0f}KB  {dim}")
+      f"（{total_new/total_old*100:.1f}%，省 {(total_old-total_new)/1048576:.1f} MB）")
