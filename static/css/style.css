@@ -87,7 +87,7 @@ body {
 /* 首页功能入口卡片 */
 .entry-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);   /* 实际 3 个入口，四列会在右侧留空 */
     gap: 16px;
     margin-bottom: 28px;
 }
@@ -1231,6 +1231,21 @@ select {
     .entry-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+    }
+
+    /* 3 个入口，两列时让最后一个横跨整行，避免右下留白 */
+    .entry-grid .entry-card:last-child {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 16px;
+        align-items: center;
+        padding: 18px 20px;
+    }
+
+    .entry-grid .entry-card:last-child .entry-icon {
+        grid-row: span 2;
+        margin-bottom: 0;
     }
 
     .data-table {
