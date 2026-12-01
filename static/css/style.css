@@ -1186,8 +1186,8 @@ select {
     }
 
     .ins-page .detail-table th {
-        width: 84px;
-        white-space: normal;
+        width: 1%;
+        white-space: nowrap;
         letter-spacing: 0.2px;
     }
 
@@ -1236,5 +1236,14 @@ select {
     .data-table {
         display: block;
         overflow-x: auto;
+    }
+}
+
+/* 窄屏：详情表/妆容流程的字段名不折行（数值列让出空间） */
+@media (max-width: 680px) {
+    .detail-meta-table th,
+    .detail-table th {
+        white-space: nowrap;
+        width: 1%;
     }
 }
