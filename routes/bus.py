@@ -1,6 +1,6 @@
 # routes/bus.py
 from flask import Blueprint, render_template, request, abort
-from services import bus_service
+from services import bus_service, spot_service
 
 bus_bp = Blueprint("bus", __name__, url_prefix="/bus")
 
@@ -17,4 +17,6 @@ def bus_detail(line_id):
     line, stations = bus_service.get_bus_detail(line_id)
     if not line:
         abort(404)
-    return render_template("bus_detail.html", line=line, stations=stations)
+    station_spots = spot_service.station_to_spots()
+    return render_template("bus_detail.html", line=line, stations=stations,
+                           station_spots=station_spots)

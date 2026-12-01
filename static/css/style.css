@@ -51,7 +51,9 @@ body {
 }
 
 .container {
-    width: 900px;
+    /* 定宽 900px 会在窄窗口撑出横向滚动条，改为随窗口收缩、两侧留 16px 间距 */
+    width: min(900px, calc(100% - 32px));
+    box-sizing: border-box;
     margin: 40px auto;
     background: #fff;
     padding: 30px;
@@ -755,6 +757,9 @@ select {
 
 .btn-link {
     color: var(--blue-dark);
+    white-space: nowrap;   /* 窄屏时「设为起点」不要被拆成两行 */
+    display: inline-block;
+    margin: 2px 10px 2px 0;
 }
 
 .fav-path {
@@ -1193,5 +1198,43 @@ select {
 
     .ins-page .makeup-img {
         height: 200px;
+    }
+}
+
+/* ============================================================
+   窄窗口适配（放在末尾，确保覆盖前面的基础规则）
+   定宽容器导致横向滚动条：容器随窗口收缩，表格改为容器内滚动
+   ============================================================ */
+@media (max-width: 680px) {
+    .container {
+        margin: 18px auto;
+        padding: 20px 16px;
+        border-radius: 6px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 10px 0;
+        padding: 12px 16px;
+    }
+
+    .nav-links a,
+    .nav-user {
+        margin: 0 8px;
+    }
+
+    .spot-detail-img {
+        height: auto;
+        max-height: 300px;
+    }
+
+    .entry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .data-table {
+        display: block;
+        overflow-x: auto;
     }
 }
