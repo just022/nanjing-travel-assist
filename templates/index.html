@@ -5,7 +5,7 @@
 {% block content %}
 <div class="hero">
     <h1>城市出行辅助工具</h1>
-    <p>查询地铁公交、规划出行路线、浏览热门景点，并根据天气推荐妆容。</p>
+    <p>查询地铁公交、规划出行路线、浏览热门景点与本地美食，并根据天气推荐妆容。</p>
 </div>
 
 <div class="entry-grid">
@@ -18,6 +18,11 @@
         <div class="entry-icon">🏞️</div>
         <h3>热门景点</h3>
         <p>图文介绍、开放时间、门票与游玩攻略</p>
+    </a>
+    <a class="entry-card entry-food" href="{{ url_for('food.food_index') }}">
+        <div class="entry-icon">🍜</div>
+        <h3>特色美食</h3>
+        <p>本地菜点的口味、价位、推荐店铺与一日吃法建议</p>
     </a>
     <a class="entry-card entry-sand" href="{{ url_for('makeup.makeup_index') }}">
         <div class="entry-icon">👗</div>
@@ -39,6 +44,25 @@
         <div class="card-body">
             <h3><a href="{{ url_for('spot.spot_detail', spot_id=spot.id) }}">{{ spot.spot_name }}</a></h3>
             <p class="traffic">🚇 {{ spot.recommend_traffic }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if foods %}
+<h2 class="section-title">本地美食推荐</h2>
+<div class="spot-list">
+    {% for food in foods %}
+    <div class="card">
+        <a href="{{ url_for('food.food_detail', food_id=food.id) }}">
+            {% if food.image %}
+            <img class="spot-img" src="{{ url_for('static', filename='images/' ~ food.image) }}" alt="{{ food.food_name }}">
+            {% endif %}
+        </a>
+        <div class="card-body">
+            <h3><a href="{{ url_for('food.food_detail', food_id=food.id) }}">{{ food.food_name }}</a></h3>
+            <p class="traffic">{{ food.category }} · {{ food.price }}</p>
         </div>
     </div>
     {% endfor %}

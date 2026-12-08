@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ food.food_name }} - 特色美食{% endblock %}
+
+{% block content %}
+<h1>{{ food.food_name }}</h1>
+
+<div class="spot-detail">
+    {% if food.image %}
+    <div class="spot-gallery">
+        <img class="spot-detail-img"
+             src="{{ url_for('static', filename='images/' ~ food.image) }}" alt="{{ food.food_name }}">
+    </div>
+    {% endif %}
+
+    {% if food.tags %}
+    <div class="tag-list">
+        {% for tag in food.tags.split(',') %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <table class="data-table detail-meta-table">
+        <tbody>
+            <tr><th>🏷 分类</th><td>{{ food.category }}</td></tr>
+            <tr><th>🌶 口味</th><td>{{ food.flavor }}</td></tr>
+            <tr><th>💰 价位</th><td>{{ food.price }}</td></tr>
+            <tr><th>📍 觅食区域</th><td>{{ food.area }}</td></tr>
+            <tr><th>🕐 建议时段</th><td>{{ food.best_time }}</td></tr>
+            <tr>
+                <th>🚇 最近地铁站</th>
+                <td>
+                    <a href="{{ url_for('route.route_index', tab='manual', destination=food.nearest_station) }}">{{ food.nearest_station }}</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="detail-desc">
+        <h2>这道菜</h2>
+        <p>{{ food.description }}</p>
+    </div>
+
+    {% if food.shops %}
+    <div class="detail-desc">
+        <h2>去哪儿吃</h2>
+        <ul class="shop-list">
+            {% for shop in food.shops.split('；') %}
+            <li>{{ shop }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if food.tip %}
+    <div class="food-tip">
+        <h2>吃法建议</h2>
+        <p>{{ food.tip }}</p>
+    </div>
+    {% endif %}
+
+    {% if related %}
+    <div class="detail-desc">
+        <h2>同类推荐</h2>
+        <div class="related-list">
+            {% for r in related %}
+            <a class="related-item" href="{{ url_for('food.food_detail', food_id=r.id) }}">
+                {% if r.image %}
+                <img src="{{ url_for('static', filename='images/' ~ r.image) }}" alt="{{ r.food_name }}">
+                {% endif %}
+                <span>{{ r.food_name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<p><a href="{{ url_for('food.food_index') }}">← 返回美食列表</a></p>
+{% endblock %}

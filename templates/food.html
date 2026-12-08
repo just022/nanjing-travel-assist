@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}特色美食 - 出行辅助工具{% endblock %}
+
+{% block content %}
+<h1>南京特色美食</h1>
+
+<p class="page-lead">收录 {{ total }} 道本地菜点，标注口味、价位、觅食区域与最近地铁站，可以直接照着吃。</p>
+
+<!-- 分类筛选 -->
+<div class="food-filter">
+    <a class="chip{% if not category %} active{% endif %}"
+       href="{{ url_for('food.food_index') }}">全部 <span>{{ total }}</span></a>
+    {% for cat, n in categories %}
+    <a class="chip{% if category == cat %} active{% endif %}"
+       href="{{ url_for('food.food_index', category=cat) }}">{{ cat }} <span>{{ n }}</span></a>
+    {% endfor %}
+</div>
+
+<!-- 一日吃法建议 -->
+<section class="food-plan">
+    <div class="food-plan-head">
+        <h2>一日吃法建议</h2>
+        <p class="map-hint">按地铁站串联，一天之内不折返；每道菜都能点开看店铺和吃法</p>
+    </div>
+    <ol class="plan-line">
+        {% for step in daily_plan %}
+        <li class="plan-step">
+            <div class="plan-slot">
+                <b>{{ step.slot }}</b>
+                <span>{{ step.time }}</span>
+            </div>
+            <div class="plan-body">
+                <div class="plan-dishes">
+                    {% for d in step.dishes %}
+                    <a class="plan-dish" href="{{ url_for('food.food_detail', food_id=d.id) }}">{{ d.food_name }}</a>
+                    {% endfor %}
+                </div>
+                <p class="plan-meta">
+                    {{ step.area }}
+                    <a class="plan-station"
+                       href="{{ url_for('route.route_index', tab='manual', destination=step.station) }}">🚇 {{ step.station }}</a>
+                </p>
+                <p class="plan-note">{{ step.note }}</p>
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<!-- 美食列表 -->
+<div class="food-list">
+    {% for food in foods %}
+    <div class="card food-card">
+        <a href="{{ url_for('food.food_detail', food_id=food.id) }}">
+            {% if food.image %}
+            <img class="spot-img" src="{{ url_for('static', filename='images/' ~ food.image) }}" alt="{{ food.food_name }}">
+            {% endif %}
+        </a>
+        <div class="card-body">
+            <h3><a href="{{ url_for('food.food_detail', food_id=food.id) }}">{{ food.food_name }}</a></h3>
+            <p class="food-meta">
+                <span class="food-cat">{{ food.category }}</span>
+                <span class="food-price">{{ food.price }}</span>
+            </p>
+            <p class="addr">🌶 {{ food.flavor }}</p>
+            <p class="traffic">📍 {{ food.area }} · 🚇 {{ food.nearest_station }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not foods %}
+<p class="route-empty">这个分类下还没有收录菜品。</p>
+{% endif %}
+{% endblock %}

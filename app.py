@@ -4,7 +4,7 @@ from config import Config
 from models import db
 from routes import (
     main_bp, transit_bp, subway_bp, bus_bp, route_bp, spot_bp,
-    auth_bp, favorite_bp, makeup_bp,
+    food_bp, auth_bp, favorite_bp, makeup_bp,
 )
 
 
@@ -22,6 +22,7 @@ def create_app():
     app.register_blueprint(bus_bp)
     app.register_blueprint(route_bp)
     app.register_blueprint(spot_bp)
+    app.register_blueprint(food_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(favorite_bp)
     app.register_blueprint(makeup_bp)

@@ -18,6 +18,8 @@
                href="{{ url_for('route.route_index', tab='query') }}">出行规划</a>
             <a class="{% if ep.startswith('spot.') %}is-active{% endif %}"
                href="{{ url_for('spot.spot_index') }}">热门景点</a>
+            <a class="{% if ep.startswith('food.') %}is-active{% endif %}"
+               href="{{ url_for('food.food_index') }}">特色美食</a>
             <a class="{% if ep.startswith('makeup.') %}is-active{% endif %}"
                href="{{ url_for('makeup.makeup_index') }}">穿搭妆容</a>
             {% if session_user %}
