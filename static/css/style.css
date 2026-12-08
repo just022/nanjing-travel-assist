@@ -2254,3 +2254,354 @@ select:focus,
         gap: 8px;
     }
 }
+
+/* ============================================================
+   信息密度优化（放在文件末尾，覆盖前面的基础与窄屏规则）
+   1) 导航「品牌 / 主导航 / 账号」三段，始终一行
+   2) 首页数据条 + 今日推荐
+   3) 卡片信息层：景点补简介、票价、标签
+   4) 窄屏不再把网格退成单列
+   ============================================================ */
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.nav-brand {
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-links a {
+    white-space: nowrap;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid var(--ins-line);
+}
+
+.nav-auth a {
+    color: #7c716a;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-auth a:hover,
+.nav-auth a.is-active {
+    color: var(--ins-clay-dark);
+}
+
+.nav-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.auth-ico {
+    font-size: 13px;
+}
+
+.auth-short {
+    display: none;
+}
+
+/* 首页数据条 */
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 26px;
+    padding: 18px 14px;
+    background: #fbf7f3;
+    border: 1px solid var(--ins-line);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-num {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    color: var(--ins-clay-dark);
+}
+
+.stat-num span {
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 2px;
+    color: #a3938a;
+}
+
+.stat-label {
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: var(--ins-ink-2);
+}
+
+/* 今日推荐 */
+.pick-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.pick-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--ins-card);
+    border: 1px solid var(--ins-line);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pick-card:hover {
+    border-color: var(--ins-blush);
+    box-shadow: 0 8px 20px rgba(178, 158, 146, 0.1);
+}
+
+.pick-img {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.pick-body {
+    min-width: 0;
+}
+
+.pick-kind {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #a8867a;
+    background: #f7ece8;
+    border-radius: 999px;
+}
+
+.pick-body h3 {
+    margin: 6px 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ins-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pick-body p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ins-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 景点卡片信息层 */
+.spot-desc {
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ins-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.spot-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #9a8b82;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.card-tags .tag {
+    padding: 2px 9px;
+    font-size: 11.5px;
+}
+
+@media (max-width: 680px) {
+    .nav {
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .nav-auth {
+        margin-left: 6px;
+        padding-left: 8px;
+        gap: 6px;
+    }
+
+    .nav-auth a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 28px 20px;
+    }
+
+    .stat-strip {
+        gap: 6px;
+        padding: 14px 8px;
+    }
+
+    .stat-num {
+        font-size: 17px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    .pick-list {
+        grid-template-columns: 1fr;
+    }
+
+    .pick-img {
+        width: 76px;
+        height: 76px;
+    }
+
+    /* 景点卡片：窄屏留简介与票价，地址和交通在详情页看 */
+    .card .addr,
+    .card .traffic {
+        display: none;
+    }
+
+    .card-body {
+        padding: 12px 12px 14px;
+    }
+
+    .card h3 {
+        margin-bottom: 6px;
+        font-size: 15px;
+    }
+
+    .spot-list .spot-img {
+        height: 120px;
+    }
+
+    /* 美食列表：保持两列，只留必要字段 */
+    .food-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .food-card .spot-img {
+        height: 100px;
+    }
+
+    .food-card .card-body {
+        padding: 10px 11px 12px;
+    }
+
+    .food-card h3 {
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    .food-card .food-meta {
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 4px;
+        font-size: 11.5px;
+    }
+
+    .food-card .addr,
+    .food-card .traffic {
+        display: block;
+        margin-bottom: 0;
+        font-size: 11.5px;
+        line-height: 1.6;
+    }
+
+    .food-card .addr {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .nav-brand {
+        display: none;
+    }
+
+    .auth-full {
+        display: none;
+    }
+
+    .auth-short {
+        display: inline;
+    }
+}
+
+/* 更窄的窗口：导航缩小字号与间距，五项仍一行放下 */
+@media (max-width: 460px) {
+    .nav {
+        padding: 9px 12px;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        margin: 0 5px;
+        font-size: 12.5px;
+    }
+
+    .nav-auth {
+        margin-left: 4px;
+        padding-left: 6px;
+        gap: 4px;
+    }
+
+    .nav-auth a {
+        font-size: 12.5px;
+    }
+
+    .auth-ico {
+        display: none;
+    }
+}

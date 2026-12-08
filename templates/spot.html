@@ -15,6 +15,22 @@
         </a>
         <div class="card-body">
             <h3><a href="{{ url_for('spot.spot_detail', spot_id=spot.id) }}">{{ spot.spot_name }}</a></h3>
+            {% if spot.description %}
+            <p class="spot-desc">{{ spot.description|truncate(52, True, '…') }}</p>
+            {% endif %}
+            {% if spot.ticket or spot.duration %}
+            <p class="spot-facts">
+                {% if spot.ticket %}<span>🎫 {{ spot.ticket }}</span>{% endif %}
+                {% if spot.duration %}<span>⏱ {{ spot.duration }}</span>{% endif %}
+            </p>
+            {% endif %}
+            {% if spot.tags %}
+            <p class="card-tags">
+                {% for tag in spot.tags.split(',') if tag.strip() %}
+                {% if loop.index <= 2 %}<span class="tag">{{ tag.strip() }}</span>{% endif %}
+                {% endfor %}
+            </p>
+            {% endif %}
             <p class="addr">📍 {{ spot.address }}</p>
             <p class="traffic">🚇 {{ spot.recommend_traffic }}</p>
         </div>

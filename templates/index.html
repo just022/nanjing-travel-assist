@@ -31,6 +31,35 @@
     </a>
 </div>
 
+{% if stats %}
+<div class="stat-strip">
+    {% for s in stats %}
+    <div class="stat-cell">
+        <p class="stat-num">{{ s.value }}<span>{{ s.unit }}</span></p>
+        <p class="stat-label">{{ s.label }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if picks %}
+<h2 class="section-title">今日推荐</h2>
+<div class="pick-list">
+    {% for pick in picks %}
+    <a class="pick-card" href="{{ pick.url }}">
+        {% if pick.image %}
+        <img class="pick-img" src="{{ url_for('static', filename='images/' ~ pick.image) }}" alt="{{ pick.title }}">
+        {% endif %}
+        <div class="pick-body">
+            <span class="pick-kind">{{ pick.kind }}</span>
+            <h3>{{ pick.title }}</h3>
+            <p>{{ pick.sub }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% if spots %}
 <h2 class="section-title">热门景点推荐</h2>
 <div class="spot-list">
@@ -43,7 +72,15 @@
         </a>
         <div class="card-body">
             <h3><a href="{{ url_for('spot.spot_detail', spot_id=spot.id) }}">{{ spot.spot_name }}</a></h3>
-            <p class="traffic">🚇 {{ spot.recommend_traffic }}</p>
+            {% if spot.description %}
+            <p class="spot-desc">{{ spot.description|truncate(46, True, '…') }}</p>
+            {% endif %}
+            {% if spot.ticket or spot.duration %}
+            <p class="spot-facts">
+                {% if spot.ticket %}<span>🎫 {{ spot.ticket }}</span>{% endif %}
+                {% if spot.duration %}<span>⏱ {{ spot.duration }}</span>{% endif %}
+            </p>
+            {% endif %}
         </div>
     </div>
     {% endfor %}
