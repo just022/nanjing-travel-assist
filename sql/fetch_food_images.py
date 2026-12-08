@@ -33,6 +33,12 @@ IMAGES = {
     "food_16": ("芦蒿炒香干", "https://aka.doubaocdn.com/l/ysuTevxRlL"),
     "food_17": ("菊花脑蛋汤", "https://aka.doubaocdn.com/l/PjNr7ybBVF"),
     "food_18": ("雨花茶", "https://aka.doubaocdn.com/l/SQjpU46MdF"),
+    "food_19": ("松鼠桂鱼", "https://aka.doubaocdn.com/l/EQga2a8Uqo"),
+    "food_20": ("美人肝", "https://aka.doubaocdn.com/l/rXStUtpV8w"),
+    "food_21": ("炖生敲", "https://aka.doubaocdn.com/l/zfBOu3YEw7"),
+    "food_22": ("状元豆", "https://aka.doubaocdn.com/l/LRegPEFO5B"),
+    "food_23": ("如意回卤干", "https://aka.doubaocdn.com/l/8UB4spCiR2"),
+    "food_24": ("五香蛋", "https://aka.doubaocdn.com/l/Box1m3R6p0"),
 }
 
 
@@ -63,10 +69,17 @@ def crop_to_ratio(im):
 
 def main():
     os.makedirs(TMP, exist_ok=True)
+    json_path = os.path.join(ROOT, "sql", "_food_images.json")
     report = {}
+    if os.path.exists(json_path):          # 保留已有记录，只增量更新
+        with open(json_path, "r", encoding="utf-8") as f:
+            report = json.load(f)
     for key, (name, url) in IMAGES.items():
         raw_path = os.path.join(TMP, key + ".src")
         out_path = os.path.join(OUT_DIR, key + ".jpg")
+        if os.path.exists(out_path) and key in report:   # 已下载过的跳过
+            print(f"{key} {name}: 已存在，跳过")
+            continue
         try:
             size = download(url, raw_path)
             im = Image.open(raw_path).convert("RGB")
@@ -80,7 +93,7 @@ def main():
             print(f"{key} {name}: 下载 {size // 1024}KB -> {src_size[0]}x{src_size[1]} -> 输出 {final // 1024}KB")
         except Exception as e:
             print(f"{key} {name}: 失败 {str(e)[:80]}")
-    with open(os.path.join(ROOT, "sql", "_food_images.json"), "w", encoding="utf-8") as f:
+    with open(json_path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     print("完成", len(report), "张")
 

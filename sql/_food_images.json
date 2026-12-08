@@ -160,5 +160,59 @@
       399
     ],
     "bytes": 71607
+  },
+  "food_19": {
+    "name": "松鼠桂鱼",
+    "url": "https://aka.doubaocdn.com/l/EQga2a8Uqo",
+    "src": [
+      720,
+      540
+    ],
+    "bytes": 76428
+  },
+  "food_20": {
+    "name": "美人肝",
+    "url": "https://aka.doubaocdn.com/l/rXStUtpV8w",
+    "src": [
+      1323,
+      852
+    ],
+    "bytes": 160273
+  },
+  "food_21": {
+    "name": "炖生敲",
+    "url": "https://aka.doubaocdn.com/l/zfBOu3YEw7",
+    "src": [
+      578,
+      706
+    ],
+    "bytes": 72234
+  },
+  "food_22": {
+    "name": "状元豆",
+    "url": "https://aka.doubaocdn.com/l/LRegPEFO5B",
+    "src": [
+      792,
+      528
+    ],
+    "bytes": 95249
+  },
+  "food_23": {
+    "name": "如意回卤干",
+    "url": "https://aka.doubaocdn.com/l/8UB4spCiR2",
+    "src": [
+      1408,
+      1280
+    ],
+    "bytes": 201538
+  },
+  "food_24": {
+    "name": "五香蛋",
+    "url": "https://aka.doubaocdn.com/l/Box1m3R6p0",
+    "src": [
+      1080,
+      683
+    ],
+    "bytes": 66905
   }
 }
