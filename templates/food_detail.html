@@ -31,7 +31,7 @@
             <tr>
                 <th>🚇 最近地铁站</th>
                 <td>
-                    <a href="{{ url_for('route.route_index', tab='manual', destination=food.nearest_station) }}">{{ food.nearest_station }}</a>
+                    <a href="{{ url_for('route.route_index', tab='manual', city=city_code, destination=food.nearest_station) }}">{{ food.nearest_station }}</a>
                 </td>
             </tr>
         </tbody>
@@ -77,5 +77,5 @@
     {% endif %}
 </div>
 
-<p><a href="{{ url_for('food.food_index') }}">← 返回美食列表</a></p>
+<p><a href="{{ url_for('food.food_index', city=city_code) }}">← 返回{{ city_name }}美食列表</a></p>
 {% endblock %}

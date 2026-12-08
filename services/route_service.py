@@ -38,11 +38,8 @@ def city_available(code):
     return bool(city.enabled)
 
 
-# 边权重：地铁优先（站间代价低），公交作为接驳（站间代价高），引导算法优先走地铁
-SUBWAY_WEIGHT = 1
-BUS_WEIGHT = 3
-
 # 出行耗时估算（分钟）：地铁/公交站间平均行驶 + 停站；换乘额外步行等待
+# 最短路直接以这套分钟数为代价，地铁与公交的差异体现在站间耗时上
 SUBWAY_MIN_PER_STATION = 2.5
 BUS_MIN_PER_STATION = 4
 TRANSFER_PENALTY_MIN = 6  # 每次换乘步行 + 等待
@@ -79,49 +76,63 @@ def _estimate_fare(segments):
     return f"约 {fare} 元", fare
 
 
-def _build_graph():
+def _build_graph(city_code="nanjing"):
     """
-    基于数据库构建「地铁 + 公交」混合出行图：
+    基于数据库构建「地铁 + 公交」混合出行图（只取指定城市的数据）：
     - station_lines: 站点名 -> {线路标识: 线路名称}
-    - adj: 邻接表，adj[a] = {b: 边权重}
+    - adj: 邻接表，adj[a][b] = {线路标识: 该段乘车分钟数}
     同一名称站点视为同一节点，地铁与公交在此自然换乘。
+    每段都带所属线路，便于把换乘代价算进最短路，避免"站数少但换乘两次"的绕路。
     """
     station_lines = {}
     adj = {}
 
-    def _add_edge(a, b, weight):
-        adj.setdefault(a, {})[b] = weight
-        adj.setdefault(b, {})[a] = weight
+    def _add_edge(a, b, key, line_name, minutes):
+        if a == b:
+            return
+        adj.setdefault(a, {}).setdefault(b, {})[key] = minutes
+        adj.setdefault(b, {}).setdefault(a, {})[key] = minutes
+        station_lines.setdefault(a, {})[key] = line_name
+        station_lines.setdefault(b, {})[key] = line_name
 
-    # 地铁
-    subway = SubwayStation.query.order_by(SubwayStation.line_id, SubwayStation.sort).all()
-    line_names = {ln.id: ln.line_name for ln in SubwayLine.query.all()}
+    # 地铁（限定城市）
+    subway_lines = SubwayLine.query.filter_by(city_code=city_code).order_by(SubwayLine.id).all()
+    line_ids = [ln.id for ln in subway_lines]
+    subway = (
+        SubwayStation.query
+        .filter(SubwayStation.line_id.in_(line_ids))
+        .order_by(SubwayStation.line_id, SubwayStation.sort)
+        .all()
+        if line_ids else []
+    )
+    line_names = {ln.id: ln.line_name for ln in subway_lines}
     lines = {}
     for st in subway:
-        key = f"地铁:{st.line_id}"
         lines.setdefault(st.line_id, []).append(st.station_name)
-        station_lines.setdefault(st.station_name, {})[key] = line_names.get(st.line_id, "地铁")
         adj.setdefault(st.station_name, {})
-
+        station_lines.setdefault(st.station_name, {})
     for line_id, names in lines.items():
+        key = f"地铁:{line_id}"
         for i in range(len(names) - 1):
-            _add_edge(names[i], names[i + 1], SUBWAY_WEIGHT)
+            _add_edge(names[i], names[i + 1], key, line_names.get(line_id, "地铁"), SUBWAY_MIN_PER_STATION)
 
     # 公交（按 line_id 取站点序列）
-    bus_lines = BusLine.query.order_by(BusLine.id).all()
-    bus_stations = BusStation.query.all()
-    bus_map = {}
-    for bs in bus_stations:
-        bus_map.setdefault(bs.line_id, []).append(bs)
-    for bl in bus_lines:
-        seq = sorted(bus_map.get(bl.id, []), key=lambda x: x.sort)
-        names = [s.station_name for s in seq]
-        key = f"公交:{bl.id}"
-        for name in names:
-            station_lines.setdefault(name, {})[key] = bl.line_name
-            adj.setdefault(name, {})
-        for i in range(len(names) - 1):
-            _add_edge(names[i], names[i + 1], BUS_WEIGHT)
+    bus_lines = BusLine.query.filter_by(city_code=city_code).order_by(BusLine.id).all()
+    if bus_lines:
+        bus_ids = [bl.id for bl in bus_lines]
+        bus_stations = BusStation.query.filter(BusStation.line_id.in_(bus_ids)).all()
+        bus_map = {}
+        for bs in bus_stations:
+            bus_map.setdefault(bs.line_id, []).append(bs)
+        for bl in bus_lines:
+            seq = sorted(bus_map.get(bl.id, []), key=lambda x: x.sort)
+            names = [s.station_name for s in seq]
+            key = f"公交:{bl.id}"
+            for name in names:
+                adj.setdefault(name, {})
+                station_lines.setdefault(name, {})
+            for i in range(len(names) - 1):
+                _add_edge(names[i], names[i + 1], key, bl.line_name, BUS_MIN_PER_STATION)
 
     return station_lines, adj
 
@@ -152,11 +163,44 @@ def _build_segment(line_key, stations, station_lines, bus_times):
     return seg
 
 
-def find_station(name):
-    """精确匹配站点，找不到返回 None。"""
+def find_station(name, city_code="nanjing"):
+    """精确匹配站点，找不到时兼容多写/少写一个「站」字，仍找不到返回 None。"""
     if not name:
         return None
-    return SubwayStation.query.filter_by(station_name=name.strip()).first()
+    line_ids = [ln.id for ln in SubwayLine.query.filter_by(city_code=city_code).all()]
+    if not line_ids:
+        return None
+    name = name.strip()
+    names = [name]
+    if name.endswith("站") and len(name) > 1:
+        names.append(name[:-1])
+    else:
+        names.append(name + "站")
+    return SubwayStation.query.filter(
+        SubwayStation.station_name.in_(names),
+        SubwayStation.line_id.in_(line_ids),
+    ).first()
+
+
+def _match_station(name, station_lines):
+    """在已建好的线网里宽松匹配站名，兼容用户多写/少写一个「站」字。"""
+    name = (name or "").strip()
+    if not name:
+        return None
+    if name in station_lines:
+        return name
+    variants = []
+    if name.endswith("站") and len(name) > 1:
+        variants.append(name[:-1])
+    else:
+        variants.append(name + "站")
+    for word in ("地铁站", "车站"):
+        if name.endswith(word):
+            variants.append(name[: -len(word)])
+    for v in variants:
+        if v in station_lines:
+            return v
+    return None
 
 
 def plan_route(origin, destination, city_code="nanjing"):
@@ -182,70 +226,81 @@ def plan_route(origin, destination, city_code="nanjing"):
     if origin == destination:
         return {"found": False, "message": "起点和终点不能相同", "city_name": city_name}
 
-    station_lines, adj = _build_graph()
+    station_lines, adj = _build_graph(city_code)
 
-    if origin not in station_lines:
+    origin_matched = _match_station(origin, station_lines)
+    destination_matched = _match_station(destination, station_lines)
+
+    if not origin_matched:
         return {"found": False, "message": f"未找到站点「{origin}」，请核对名称", "city_name": city_name}
-    if destination not in station_lines:
+    if not destination_matched:
         return {"found": False, "message": f"未找到站点「{destination}」，请核对名称", "city_name": city_name}
 
-    # Dijkstra：按边权重求最优路径（地铁优先，减少公交接驳与换乘）
-    dist = {origin: 0}
-    prev = {origin: None}
-    pq = [(0, origin)]
+    origin, destination = origin_matched, destination_matched
+    if origin == destination:
+        return {"found": False, "message": "起点和终点不能相同", "city_name": city_name}
+
+    # Dijkstra：以「乘车时间 + 换乘代价」为代价，状态里带上当前所在线路
+    start_state = (origin, "")
+    dist = {start_state: 0.0}
+    prev = {start_state: None}
+    pq = [(0.0, origin, "")]
 
     while pq:
-        cur_dist, cur = heapq.heappop(pq)
+        cur_dist, cur, cur_line = heapq.heappop(pq)
+        if cur_dist > dist.get((cur, cur_line), float("inf")):
+            continue
         if cur == destination:
             break
-        if cur_dist > dist.get(cur, float("inf")):
-            continue
-        for nxt, w in adj[cur].items():
-            nd = cur_dist + w
-            if nd < dist.get(nxt, float("inf")):
-                dist[nxt] = nd
-                prev[nxt] = cur
-                heapq.heappush(pq, (nd, nxt))
+        for nxt, line_map in adj.get(cur, {}).items():
+            for line_key, minutes in line_map.items():
+                extra = 0 if (not cur_line or line_key == cur_line) else TRANSFER_PENALTY_MIN
+                nd = cur_dist + minutes + extra
+                state = (nxt, line_key)
+                if nd < dist.get(state, float("inf")):
+                    dist[state] = nd
+                    prev[state] = (cur, cur_line)
+                    heapq.heappush(pq, (nd, nxt, line_key))
 
-    if destination not in prev:
+    if not any(st == destination for st, _ in dist):
         return {"found": False, "message": "当前线路数据中暂无可达路线", "city_name": city_name}
 
-    # 回溯路径
-    path = []
-    cur = destination
-    while cur is not None:
-        path.append(cur)
-        cur = prev[cur]
-    path.reverse()
+    # 取到达终点代价最小的那个「终点 + 线路」状态
+    best_state = min(
+        ((st, ln) for st, ln in dist if st == destination),
+        key=lambda s: dist[s],
+    )
+
+    # 回溯「站点 + 线路」序列
+    states = []
+    cur_state = best_state
+    while cur_state is not None:
+        states.append(cur_state)
+        cur_state = prev[cur_state]
+    states.reverse()
+    path = [st for st, _ in states]
 
     # 公交运营时间映射（供分段展示首末班提示）
-    bus_times = {bl.id: (bl.first_time, bl.last_time) for bl in BusLine.query.all()}
+    bus_times = {
+        bl.id: (bl.first_time, bl.last_time)
+        for bl in BusLine.query.filter_by(city_code=city_code).all()
+    }
 
-    # 分段：按乘坐线路（地铁/公交 + 具体线路）切分
+    # 分段：直接按回溯出的线路序列切分
     segments = []
     current_line = None
     segment_stations = [path[0]]
 
-    def _common_line(a, b):
-        common = station_lines[a].keys() & station_lines[b].keys()
-        if not common:
-            return None
-        # 优先取地铁线路，避免同名公交线干扰同线连续判断
-        subway_keys = [k for k in common if k.startswith("地铁:")]
-        return subway_keys[0] if subway_keys else next(iter(common))
-
     for i in range(1, len(path)):
-        prev_st, curr_st = path[i - 1], path[i]
-        line_key = _common_line(prev_st, curr_st)
-
+        line_key = states[i][1]
         if current_line is None:
             current_line = line_key
-        elif line_key != current_line and line_key is not None:
+        elif line_key != current_line:
             segments.append(_build_segment(current_line, segment_stations, station_lines, bus_times))
             current_line = line_key
-            segment_stations = [prev_st]
+            segment_stations = [path[i - 1]]
 
-        segment_stations.append(curr_st)
+        segment_stations.append(path[i])
 
     segments.append(_build_segment(current_line, segment_stations, station_lines, bus_times))
 
@@ -287,12 +342,21 @@ def all_station_names(city_code="nanjing"):
         return []
     names = []
     seen = set()
-    for st in SubwayStation.query.order_by(SubwayStation.station_name).all():
-        if st.station_name not in seen:
-            seen.add(st.station_name)
-            names.append(st.station_name)
-    for bs in BusStation.query.order_by(BusStation.station_name).all():
-        if bs.station_name not in seen:
-            seen.add(bs.station_name)
-            names.append(bs.station_name)
+    line_ids = [ln.id for ln in SubwayLine.query.filter_by(city_code=city_code).all()]
+    subway_q = SubwayStation.query
+    if line_ids:
+        subway_q = subway_q.filter(SubwayStation.line_id.in_(line_ids))
+    else:
+        subway_q = None
+    if subway_q is not None:
+        for st in subway_q.order_by(SubwayStation.station_name).all():
+            if st.station_name not in seen:
+                seen.add(st.station_name)
+                names.append(st.station_name)
+    bus_ids = [bl.id for bl in BusLine.query.filter_by(city_code=city_code).all()]
+    if bus_ids:
+        for bs in BusStation.query.filter(BusStation.line_id.in_(bus_ids)).order_by(BusStation.station_name).all():
+            if bs.station_name not in seen:
+                seen.add(bs.station_name)
+                names.append(bs.station_name)
     return sorted(names)

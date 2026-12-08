@@ -71,7 +71,10 @@
             {% endif %}
         </a>
         <div class="card-body">
-            <h3><a href="{{ url_for('spot.spot_detail', spot_id=spot.id) }}">{{ spot.spot_name }}</a></h3>
+            <h3>
+                {% if city_names[spot.city_code] %}<span class="card-city">{{ city_names[spot.city_code] }}</span>{% endif %}
+                <a href="{{ url_for('spot.spot_detail', spot_id=spot.id) }}">{{ spot.spot_name }}</a>
+            </h3>
             {% if spot.description %}
             <p class="spot-desc">{{ spot.description|truncate(46, True, '…') }}</p>
             {% endif %}
@@ -98,7 +101,10 @@
             {% endif %}
         </a>
         <div class="card-body">
-            <h3><a href="{{ url_for('food.food_detail', food_id=food.id) }}">{{ food.food_name }}</a></h3>
+            <h3>
+                {% if city_names[food.city_code] %}<span class="card-city">{{ city_names[food.city_code] }}</span>{% endif %}
+                <a href="{{ url_for('food.food_detail', food_id=food.id) }}">{{ food.food_name }}</a>
+            </h3>
             <p class="traffic">{{ food.category }} · {{ food.price }}</p>
         </div>
     </div>

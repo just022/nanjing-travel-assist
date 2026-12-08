@@ -1,0 +1,723 @@
+[
+ {
+  "name": "一农",
+  "en": "Yinong",
+  "lat": 24.5392547,
+  "lng": 117.9433265,
+  "lines": null
+ },
+ {
+  "name": "上李新村站",
+  "en": null,
+  "lat": 24.4402606,
+  "lng": 118.117019,
+  "lines": null
+ },
+ {
+  "name": "丙洲",
+  "en": "Bingzhou",
+  "lat": 24.6404616,
+  "lng": 118.1676002,
+  "lines": null
+ },
+ {
+  "name": "东孚",
+  "en": null,
+  "lat": 24.5693275,
+  "lng": 117.9429358,
+  "lines": null
+ },
+ {
+  "name": "东宅",
+  "en": "Dongzhai",
+  "lat": 24.5020599,
+  "lng": 118.188195,
+  "lines": null
+ },
+ {
+  "name": "东瑶",
+  "en": "Dongyao",
+  "lat": 24.5530236,
+  "lng": 117.9568034,
+  "lines": null
+ },
+ {
+  "name": "东界",
+  "en": "Dongjie",
+  "lat": 24.568095,
+  "lng": 118.2149225,
+  "lines": null
+ },
+ {
+  "name": "两岸金融中心",
+  "en": "Cross-Strait Financial Center",
+  "lat": 24.508175,
+  "lng": 118.1891507,
+  "lines": null
+ },
+ {
+  "name": "中山公园",
+  "en": "Zhongshan Park",
+  "lat": 24.4585969,
+  "lng": 118.085246,
+  "lines": null
+ },
+ {
+  "name": "乌石浦",
+  "en": "Wushipu",
+  "lat": 24.5015217,
+  "lng": 118.1214887,
+  "lines": null
+ },
+ {
+  "name": "五缘湾",
+  "en": "Wuyuanwan",
+  "lat": 24.5351821,
+  "lng": 118.1620884,
+  "lines": null
+ },
+ {
+  "name": "五通",
+  "en": "Wutong",
+  "lat": 24.5144019,
+  "lng": 118.1847994,
+  "lines": null
+ },
+ {
+  "name": "人才中心",
+  "en": "HR Service Center",
+  "lat": 24.4915493,
+  "lng": 118.0984906,
+  "lines": null
+ },
+ {
+  "name": "体育中心",
+  "en": "Sports Center",
+  "lat": 24.4862918,
+  "lng": 118.1010296,
+  "lines": null
+ },
+ {
+  "name": "何厝",
+  "en": "Hecuo",
+  "lat": 24.4882171,
+  "lng": 118.187789,
+  "lines": null
+ },
+ {
+  "name": "内茂",
+  "en": "Neimao",
+  "lat": 24.5749575,
+  "lng": 118.0388702,
+  "lines": null
+ },
+ {
+  "name": "前浯",
+  "en": "Qianwu",
+  "lat": 24.5642646,
+  "lng": 118.2499997,
+  "lines": null
+ },
+ {
+  "name": "华侨大学",
+  "en": "Huaqiao University",
+  "lat": 24.6001274,
+  "lng": 118.0824065,
+  "lines": null
+ },
+ {
+  "name": "华荣路",
+  "en": "Huarong Road",
+  "lat": 24.5141666,
+  "lng": 118.104629,
+  "lines": null
+ },
+ {
+  "name": "厦大南门站",
+  "en": null,
+  "lat": 24.4380385,
+  "lng": 118.0873518,
+  "lines": null
+ },
+ {
+  "name": "厦大白城站",
+  "en": null,
+  "lat": 24.4346497,
+  "lng": 118.0987281,
+  "lines": null
+ },
+ {
+  "name": "厦门北站",
+  "en": "Xiamen North Railway Station",
+  "lat": 24.6400179,
+  "lng": 118.0683222,
+  "lines": null
+ },
+ {
+  "name": "厦门火车站",
+  "en": "Xiamen Railway Station",
+  "lat": 24.4721259,
+  "lng": 118.1093426,
+  "lines": null
+ },
+ {
+  "name": "双沪",
+  "en": null,
+  "lat": 24.5438221,
+  "lng": 118.3177492,
+  "lines": null
+ },
+ {
+  "name": "古地石",
+  "en": "Gudishi",
+  "lat": 24.4883004,
+  "lng": 118.1589246,
+  "lines": null
+ },
+ {
+  "name": "后埔",
+  "en": "Houpu",
+  "lat": 24.4924059,
+  "lng": 118.1413041,
+  "lines": null
+ },
+ {
+  "name": "后村",
+  "en": "Houcun",
+  "lat": 24.5827005,
+  "lng": 118.2671739,
+  "lines": null
+ },
+ {
+  "name": "后溪",
+  "en": "Houxi",
+  "lat": 24.6271325,
+  "lng": 118.0440322,
+  "lines": null
+ },
+ {
+  "name": "吕厝",
+  "en": "Lücuo",
+  "lat": 24.4921901,
+  "lng": 118.1233319,
+  "lines": null
+ },
+ {
+  "name": "吕厝",
+  "en": "Lücuo",
+  "lat": 24.4936201,
+  "lng": 118.1232633,
+  "lines": null
+ },
+ {
+  "name": "园博苑",
+  "en": "Horticulture Expo Garden",
+  "lat": 24.5721983,
+  "lng": 118.0624166,
+  "lines": null
+ },
+ {
+  "name": "国际博览中心",
+  "en": "International Expo Center",
+  "lat": 24.5594259,
+  "lng": 118.2038614,
+  "lines": null
+ },
+ {
+  "name": "坂尚",
+  "en": "Banshang",
+  "lat": 24.5220142,
+  "lng": 118.1419651,
+  "lines": null
+ },
+ {
+  "name": "城场",
+  "en": "Chengchang",
+  "lat": 24.6341032,
+  "lng": 118.205481,
+  "lines": null
+ },
+ {
+  "name": "塘边",
+  "en": "Tangbian",
+  "lat": 24.5086922,
+  "lng": 118.1179642,
+  "lines": null
+ },
+ {
+  "name": "大嶝北",
+  "en": null,
+  "lat": 24.5607149,
+  "lng": 118.296239,
+  "lines": null
+ },
+ {
+  "name": "天水路",
+  "en": "Tianshui Road",
+  "lat": 24.6287136,
+  "lng": 118.0612081,
+  "lines": null
+ },
+ {
+  "name": "天竺山",
+  "en": null,
+  "lat": 24.5817069,
+  "lng": 117.9322432,
+  "lines": null
+ },
+ {
+  "name": "安兜",
+  "en": "Andou",
+  "lat": 24.5205407,
+  "lng": 118.1335998,
+  "lines": null
+ },
+ {
+  "name": "官任",
+  "en": "Guanren",
+  "lat": 24.5958705,
+  "lng": 118.0536154,
+  "lines": null
+ },
+ {
+  "name": "官浔",
+  "en": "Guanxun",
+  "lat": 24.6552934,
+  "lng": 118.1435884,
+  "lines": null
+ },
+ {
+  "name": "将军祠",
+  "en": "Jiangjunci",
+  "lat": 24.4637286,
+  "lng": 118.0952713,
+  "lines": null
+ },
+ {
+  "name": "小东山",
+  "en": "Xiaodongshan",
+  "lat": 24.5168639,
+  "lng": 118.1210644,
+  "lines": null
+ },
+ {
+  "name": "岩内",
+  "en": "Yannei",
+  "lat": 24.6462816,
+  "lng": 118.0648985,
+  "lines": null
+ },
+ {
+  "name": "岭兜",
+  "en": "Lingdou",
+  "lat": 24.4870788,
+  "lng": 118.1693477,
+  "lines": null
+ },
+ {
+  "name": "建业路",
+  "en": "Jianye Road",
+  "lat": 24.4807633,
+  "lng": 118.0790684,
+  "lines": null
+ },
+ {
+  "name": "文圃路",
+  "en": "Wenpu Road",
+  "lat": 24.5196408,
+  "lng": 117.8946707,
+  "lines": null
+ },
+ {
+  "name": "文灶",
+  "en": "Wenzao",
+  "lat": 24.4701207,
+  "lng": 118.0985323,
+  "lines": null
+ },
+ {
+  "name": "新垵",
+  "en": "Xin'an",
+  "lat": 24.5337107,
+  "lng": 118.0000661,
+  "lines": null
+ },
+ {
+  "name": "新阳大道",
+  "en": "Xinyang Avenue",
+  "lat": 24.5398699,
+  "lng": 117.9904859,
+  "lines": null
+ },
+ {
+  "name": "曾厝垵站",
+  "en": null,
+  "lat": 24.4335673,
+  "lng": 118.116168,
+  "lines": null
+ },
+ {
+  "name": "杏林村",
+  "en": "Xinglin Village",
+  "lat": 24.5788338,
+  "lng": 118.0573836,
+  "lines": null
+ },
+ {
+  "name": "杏林湾",
+  "en": "Xinglinwan",
+  "lat": 24.6051572,
+  "lng": 118.0698806,
+  "lines": null
+ },
+ {
+  "name": "杏滨",
+  "en": "Xingbin",
+  "lat": 24.5687525,
+  "lng": 118.0350548,
+  "lines": null
+ },
+ {
+  "name": "杏锦路",
+  "en": "Xingjin Road",
+  "lat": 24.5840358,
+  "lng": 118.0520897,
+  "lines": null
+ },
+ {
+  "name": "林前",
+  "en": "Linqian",
+  "lat": 24.5787975,
+  "lng": 118.2271502,
+  "lines": null
+ },
+ {
+  "name": "林埭",
+  "en": "Lindai",
+  "lat": 24.5443508,
+  "lng": 117.9522084,
+  "lines": null
+ },
+ {
+  "name": "殿前",
+  "en": "Dianqian",
+  "lat": 24.5284972,
+  "lng": 118.111568,
+  "lines": null
+ },
+ {
+  "name": "江头",
+  "en": "Jiangtou",
+  "lat": 24.4949117,
+  "lng": 118.1334315,
+  "lines": null
+ },
+ {
+  "name": "沙坡尾站",
+  "en": null,
+  "lat": 24.4397479,
+  "lng": 118.0841053,
+  "lines": null
+ },
+ {
+  "name": "洪坑",
+  "en": "Hongkeng",
+  "lat": 24.5743607,
+  "lng": 118.2219426,
+  "lines": null
+ },
+ {
+  "name": "浦边",
+  "en": "Pubian",
+  "lat": 24.5830167,
+  "lng": 118.2573339,
+  "lines": null
+ },
+ {
+  "name": "海沧商务中心",
+  "en": "Haicang Business Center",
+  "lat": 24.4832124,
+  "lng": 118.0349343,
+  "lines": null
+ },
+ {
+  "name": "海沧湾公园",
+  "en": "Haicang Bay Park",
+  "lat": 24.4869082,
+  "lng": 118.044932,
+  "lines": null
+ },
+ {
+  "name": "海沧行政中心",
+  "en": "Haicang Administrative Center",
+  "lat": 24.4902244,
+  "lng": 118.0282079,
+  "lines": null
+ },
+ {
+  "name": "湖滨东路",
+  "en": "Hubin East Road",
+  "lat": 24.4770536,
+  "lng": 118.1063815,
+  "lines": null
+ },
+ {
+  "name": "湖滨中路",
+  "en": "Hubin Middle Road",
+  "lat": 24.4832719,
+  "lng": 118.0898536,
+  "lines": null
+ },
+ {
+  "name": "湖里公园",
+  "en": "Huli Park",
+  "lat": 24.5093783,
+  "lng": 118.1005224,
+  "lines": null
+ },
+ {
+  "name": "湖里创新园",
+  "en": "Huli Innovation Park",
+  "lat": 24.5256072,
+  "lng": 118.1513196,
+  "lines": null
+ },
+ {
+  "name": "湿地公园",
+  "en": "Wetland Park",
+  "lat": 24.5195491,
+  "lng": 118.1782764,
+  "lines": null
+ },
+ {
+  "name": "火炬园",
+  "en": "Torch Hi-Tech Park",
+  "lat": 24.514568,
+  "lng": 118.113784,
+  "lines": null
+ },
+ {
+  "name": "碑头",
+  "en": "Beitou",
+  "lat": 24.5679048,
+  "lng": 118.0246988,
+  "lines": null
+ },
+ {
+  "name": "翁角路",
+  "en": "Wengjiao Road",
+  "lat": 24.5288812,
+  "lng": 118.0096032,
+  "lines": null
+ },
+ {
+  "name": "翔安市民公园",
+  "en": "Xiang'an Public Park",
+  "lat": 24.5816257,
+  "lng": 118.249044,
+  "lines": null
+ },
+ {
+  "name": "育秀东路",
+  "en": "Yuxiu East Road",
+  "lat": 24.4881209,
+  "lng": 118.1079161,
+  "lines": null
+ },
+ {
+  "name": "莲坂",
+  "en": "Lianban",
+  "lat": 24.4786379,
+  "lng": 118.1127832,
+  "lines": null
+ },
+ {
+  "name": "莲花路口",
+  "en": "Lianhua Intersection",
+  "lat": 24.4865934,
+  "lng": 118.1181727,
+  "lines": null
+ },
+ {
+  "name": "董任",
+  "en": "Dongren",
+  "lat": 24.5821567,
+  "lng": 118.0427708,
+  "lines": null
+ },
+ {
+  "name": "蔡厝",
+  "en": "Caicuo",
+  "lat": 24.575541,
+  "lng": 118.2744696,
+  "lines": null
+ },
+ {
+  "name": "蔡厝南",
+  "en": "Caicuo South",
+  "lat": 24.571384,
+  "lng": 118.2798268,
+  "lines": null
+ },
+ {
+  "name": "蔡塘",
+  "en": "Caitang",
+  "lat": 24.4899361,
+  "lng": 118.1483938,
+  "lines": null
+ },
+ {
+  "name": "西岩",
+  "en": "Xiyan",
+  "lat": 24.5918951,
+  "lng": 118.214103,
+  "lines": null
+ },
+ {
+  "name": "西滨",
+  "en": "Xibin",
+  "lat": 24.5682378,
+  "lng": 118.0152641,
+  "lines": null
+ },
+ {
+  "name": "观音山",
+  "en": "Guanyinshan",
+  "lat": 24.4958714,
+  "lng": 118.1880602,
+  "lines": null
+ },
+ {
+  "name": "角江路",
+  "en": "Jiaojiang Road",
+  "lat": 24.5032847,
+  "lng": 117.8905494,
+  "lines": null
+ },
+ {
+  "name": "角海路",
+  "en": "Jiaomei West",
+  "lat": 24.523843,
+  "lng": 117.9041006,
+  "lines": null
+ },
+ {
+  "name": "角美东",
+  "en": "Jiaomei East",
+  "lat": 24.5302631,
+  "lng": 117.9162919,
+  "lines": null
+ },
+ {
+  "name": "角美中心",
+  "en": "Jiaomei Center",
+  "lat": 24.5124636,
+  "lng": 117.887418,
+  "lines": null
+ },
+ {
+  "name": "诚毅广场",
+  "en": "Chengyi Plaza",
+  "lat": 24.6059772,
+  "lng": 118.0492491,
+  "lines": null
+ },
+ {
+  "name": "软件园二期",
+  "en": "Software Park Phase II",
+  "lat": 24.4836556,
+  "lng": 118.1799819,
+  "lines": null
+ },
+ {
+  "name": "邮轮中心",
+  "en": "Cruise Center",
+  "lat": 24.4876464,
+  "lng": 118.0721704,
+  "lines": null
+ },
+ {
+  "name": "钟宅",
+  "en": "Zhongzhai",
+  "lat": 24.5266941,
+  "lng": 118.1681254,
+  "lines": null
+ },
+ {
+  "name": "镇海路",
+  "en": "Zhenhai Road",
+  "lat": 24.4534168,
+  "lng": 118.0781412,
+  "lines": null
+ },
+ {
+  "name": "陈井",
+  "en": "Chenjing",
+  "lat": 24.5605072,
+  "lng": 118.0001499,
+  "lines": null
+ },
+ {
+  "name": "集美大道",
+  "en": "Jimei Boulevard",
+  "lat": 24.6227621,
+  "lng": 118.0503018,
+  "lines": null
+ },
+ {
+  "name": "集美学村",
+  "en": "Jimei School Village",
+  "lat": 24.5665815,
+  "lng": 118.0873516,
+  "lines": null
+ },
+ {
+  "name": "集美软件园",
+  "en": "Jimei Software Park",
+  "lat": 24.6162186,
+  "lng": 118.0428388,
+  "lines": null
+ },
+ {
+  "name": "集美软件园北",
+  "en": "Jimei Software Park North",
+  "lat": 24.6200298,
+  "lng": 118.031525,
+  "lines": null
+ },
+ {
+  "name": "马銮中心",
+  "en": "Maluan Center",
+  "lat": 24.5489537,
+  "lng": 117.9828459,
+  "lines": null
+ },
+ {
+  "name": "马青路",
+  "en": "Maqing Road",
+  "lat": 24.4965835,
+  "lng": 118.0250486,
+  "lines": null
+ },
+ {
+  "name": "高崎",
+  "en": "Gaoqi",
+  "lat": 24.540615,
+  "lng": 118.1117377,
+  "lines": null
+ },
+ {
+  "name": "鼎美",
+  "en": "Dingmei",
+  "lat": 24.5499389,
+  "lng": 117.9695055,
+  "lines": null
+ },
+ {
+  "name": "鼓锣",
+  "en": "Guluo",
+  "lat": 24.5813668,
+  "lng": 118.2395791,
+  "lines": null
+ }
+]

@@ -3,17 +3,26 @@
 {% block title %}特色美食 - 出行辅助工具{% endblock %}
 
 {% block content %}
-<h1>南京特色美食</h1>
+<h1>{{ city_name }}特色美食</h1>
+
+<!-- 城市切换：两个城市各有一套分类与一日吃法 -->
+<div class="city-tabs">
+    {% for code, name in cities %}
+    <a class="city-tab {% if code == city_code %}active{% endif %}"
+       href="{{ url_for('food.food_index', city=code) }}">{{ name }}</a>
+    {% endfor %}
+    <span class="city-tabs-note">{{ city_name }}共 {{ total }} 道</span>
+</div>
 
 <p class="page-lead">收录 {{ total }} 道本地菜点，标注口味、价位、觅食区域与最近地铁站，可以直接照着吃。</p>
 
 <!-- 分类筛选 -->
 <div class="food-filter">
     <a class="chip{% if not category %} active{% endif %}"
-       href="{{ url_for('food.food_index') }}">全部 <span>{{ total }}</span></a>
+       href="{{ url_for('food.food_index', city=city_code) }}">全部 <span>{{ total }}</span></a>
     {% for cat, n in categories %}
     <a class="chip{% if category == cat %} active{% endif %}"
-       href="{{ url_for('food.food_index', category=cat) }}">{{ cat }} <span>{{ n }}</span></a>
+       href="{{ url_for('food.food_index', city=city_code, category=cat) }}">{{ cat }} <span>{{ n }}</span></a>
     {% endfor %}
 </div>
 
@@ -39,7 +48,7 @@
                 <p class="plan-meta">
                     {{ step.area }}
                     <a class="plan-station"
-                       href="{{ url_for('route.route_index', tab='manual', destination=step.station) }}">🚇 {{ step.station }}</a>
+                       href="{{ url_for('route.route_index', tab='manual', city=city_code, destination=step.station) }}">🚇 {{ step.station }}</a>
                 </p>
                 <p class="plan-note">{{ step.note }}</p>
             </div>

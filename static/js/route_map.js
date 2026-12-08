@@ -112,7 +112,7 @@
         });
     }
 
-    // 视野按站点分布收紧，不把整个南京（含高淳溧水）都画进来
+    // 视野按站点分布收紧，不把整个行政区（南京含高淳溧水、厦门含翔安同安）都画进来
     var lngs = data.stations.map(function (s) { return s.value[0]; });
     var lats = data.stations.map(function (s) { return s.value[1]; });
     var pad = 0.015;
@@ -121,6 +121,13 @@
         [Math.max.apply(null, lngs) + pad, Math.min.apply(null, lats) - pad]
     ];
 
+    // 城市相关：底图文件名与注册名都跟着后端给的城市走
+    var cityCode = data.city_code || 'nanjing';
+    var geoFile = data.geo_file || 'nanjing.json';
+    var mapName = 'city_' + cityCode;
+    // 厦门岛东西向窄、南北向长，视野比南京更松散，适当放大并下移
+    var isXiamen = cityCode === 'xiamen';
+
     function refreshLabels() {
         if (originEl) originEl.textContent = picked.origin || '未选择';
         if (destEl) destEl.textContent = picked.dest || '未选择';
@@ -128,8 +135,9 @@
 
     function go() {
         if (!picked.origin || !picked.dest) return;
-        window.location.href = '/route/?tab=manual&origin=' +
-            encodeURIComponent(picked.origin) + '&destination=' + encodeURIComponent(picked.dest);
+        window.location.href = '/route/?tab=manual&city=' + (data.city_code || 'nanjing') +
+            '&origin=' + encodeURIComponent(picked.origin) +
+            '&destination=' + encodeURIComponent(picked.dest);
     }
 
     function buildChart() {
@@ -178,12 +186,12 @@
                 data: data.lines.map(function (l) { return l.name; }).concat(['景点'])
             },
             geo: {
-                map: 'nanjing',
+                map: mapName,
                 roam: true,
                 scaleLimit: { min: 0.9, max: 8 },
                 boundingCoords: bounds,
-                layoutCenter: ['50%', '47%'],
-                layoutSize: '132%',
+                layoutCenter: ['50%', isXiamen ? '48%' : '47%'],
+                layoutSize: isXiamen ? '126%' : '132%',
                 silent: true,
                 itemStyle: {
                     areaColor: '#fbf6f0',
@@ -480,10 +488,10 @@
     refreshLabels();
 
     // 先注册本地边界数据再出图；取不到时给出提示，不画半成品
-    fetch('/static/geo/nanjing.json')
+    fetch('/static/geo/' + geoFile)
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('geo')); })
         .then(function (geo) {
-            echarts.registerMap('nanjing', geo);
+            echarts.registerMap(mapName, geo);
             buildChart();
             if (presetStation) showStation(presetStation);
         })

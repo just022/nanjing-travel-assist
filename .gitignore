@@ -23,3 +23,5 @@ _preview/
 # 数据抓取临时产物
 sql/_dl/
 sql/_food_sheet.jpg
+
+sql/_xiamen_sheet.jpg

@@ -25,19 +25,20 @@ def route_index():
 
     cities = route_service.get_cities()
     available = route_service.city_available(city_code)
+    city_name = route_service.get_city_name(city_code)
     stations = route_service.all_station_names(city_code) if available else []
 
     # —— 线路查询（地铁 / 公交）数据 ——
     q_keyword = request.args.get("keyword", "").strip()
     q_transit = request.args.get("transit", "subway")
-    subway_lines = subway_service.get_all_lines()
-    line_map = subway_service.get_line_map()
-    subway_stations = subway_service.search_stations(q_keyword) if q_keyword else []
+    subway_lines = subway_service.get_all_lines(city_code)
+    line_map = subway_service.get_line_map(city_code)
+    subway_stations = subway_service.search_stations(q_keyword, city_code) if q_keyword else []
     bus_lines = (
-        bus_service.search_bus_lines(q_keyword) if q_keyword
-        else bus_service.get_all_bus_lines()
+        bus_service.search_bus_lines(q_keyword, city_code) if q_keyword
+        else bus_service.get_all_bus_lines(city_code)
     )
-    station_spots = spot_service.station_to_spots()
+    station_spots = spot_service.station_to_spots(city_code)
 
     # 自选路线结果
     manual_result = None
@@ -49,7 +50,7 @@ def route_index():
     itinerary = None
     weather = None
     if tab == "recommend" and available:
-        weather = makeup_service.get_nanjing_weather()
+        weather = makeup_service.get_city_weather(city_code)
         user_id = session.get("user_id")
         scored = recommend_service.recommend_spots(
             preferences=prefs,
@@ -84,13 +85,14 @@ def route_index():
         bus_lines=bus_lines,
         station_spots=station_spots,
         # 城市地图
-        map_data=map_service.get_map_data() if available else None,
+        map_data=map_service.get_map_data(city_code) if available else None,
         map_highlight=map_service.route_highlight(manual_result),
         # 自选 / 推荐
         result=manual_result,
         stations=stations,
         cities=cities,
         city_code=city_code,
+        city_name=city_name,
         available=available,
         origin=origin,
         destination=destination,

@@ -8,6 +8,7 @@ class FoodSpecialty(db.Model):
     __tablename__ = "food_specialty"
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    city_code = db.Column(db.String(20), nullable=False, default="nanjing", index=True, comment="所属城市编码")
     city = db.Column(db.String(50), default="南京", nullable=False)
     food_name = db.Column(db.String(100), nullable=False)
     category = db.Column(db.String(30), comment="分类：鸭味经典 / 面点小吃 / 甜品糕团 / 时令硬菜 / 茶饮")

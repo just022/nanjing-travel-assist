@@ -1,0 +1,305 @@
+{
+  "xm_spot_01": {
+    "name": "鼓浪屿",
+    "url": "http://image.thepaper.cn/www/image/12/48/701.jpg",
+    "src": [
+      766,
+      430
+    ],
+    "bytes": 58779,
+    "unique": true
+  },
+  "xm_spot_02": {
+    "name": "厦门大学",
+    "url": "https://ss-mpvolc.meipian.me/users/3864911/bc701e9c0b46d03ceb98586a2659dc10__jpg.heic~tplv-s1ctq42ewb-wm-s2-cC-q:watermark/2/text/QOWWnOa0i-a0iw/fill/I0ZGRkZGRg/fontsize/640/gravity/SouthEast/dx/16/dy/16%7Cwatermark/1/image/d2F0ZXJtYXJrLXgyNDAucG5n/gravity/SouthEast/dx/16/dy/60/dissolve/90/ws/0.07/wst/2:0:0:0:0:q80.webp",
+    "src": [
+      1500,
+      1066
+    ],
+    "bytes": 211377,
+    "unique": true
+  },
+  "xm_spot_03": {
+    "name": "南普陀寺",
+    "url": "https://k.sinaimg.cn/n/sinakd10113/612/w2000h1012/20200422/a8a5-isqivxh0893021.jpg/w700d1q75cms.jpg",
+    "src": [
+      700,
+      354
+    ],
+    "bytes": 53248,
+    "unique": true
+  },
+  "xm_spot_04": {
+    "name": "胡里山炮台",
+    "url": "http://www.szzs360.com/news/2021/12/image/20211203161393629362.jpg",
+    "src": [
+      790,
+      445
+    ],
+    "bytes": 53149,
+    "unique": true
+  },
+  "xm_spot_05": {
+    "name": "曾厝垵",
+    "url": "http://dingyue.ws.126.net/2022/1006/6d621d9cj00rjb60l00b8c0018g00tnm.jpg",
+    "src": [
+      1600,
+      1067
+    ],
+    "bytes": 331661,
+    "unique": true
+  },
+  "xm_spot_06": {
+    "name": "环岛路",
+    "url": "https://img.dingxinwen.cn/trs/20260430/picture_2049850354786934784.jpg",
+    "src": [
+      1024,
+      768
+    ],
+    "bytes": 246671,
+    "unique": true
+  },
+  "xm_spot_07": {
+    "name": "中山路步行街",
+    "url": "https://p3.itc.cn/q_70/images03/20210906/62b8bc1df75941adb97e8ef472f7c6c7.png",
+    "src": [
+      1022,
+      679
+    ],
+    "bytes": 198163,
+    "unique": true
+  },
+  "xm_spot_08": {
+    "name": "沙坡尾艺术西区",
+    "url": "https://q5.itc.cn/q_70/images03/20250912/ee1eb3c3be194245abc7bb3fc0c16587.png",
+    "src": [
+      1080,
+      1441
+    ],
+    "bytes": 217375,
+    "unique": true
+  },
+  "xm_spot_09": {
+    "name": "厦门园林植物园",
+    "url": "http://5b0988e595225.cdn.sohucs.com/images/20180526/41246cc9da5e451f999b587c8a708546.jpeg",
+    "src": [
+      800,
+      600
+    ],
+    "bytes": 139197,
+    "unique": true
+  },
+  "xm_spot_10": {
+    "name": "白鹭洲公园",
+    "url": "https://qcloud.dpfile.com/pc/UX4BJhPZxyzYOyTzNhc5V32Zf40vHOwaanEV65l84r6oKVduFqu9TmV9kqxexP5zY0q73sB2DyQcgmKUxZFQtw.jpg",
+    "src": [
+      3072,
+      2048
+    ],
+    "bytes": 299883,
+    "unique": true
+  },
+  "xm_spot_11": {
+    "name": "集美学村",
+    "url": "https://img.xinminweekly.com.cn/2026/09/17/202609171209191490017848.jpeg",
+    "src": [
+      800,
+      1067
+    ],
+    "bytes": 87005,
+    "unique": true
+  },
+  "xm_spot_12": {
+    "name": "厦门园博苑",
+    "url": "https://pic.huitu.com/res/20210313/2865699_20210313140502193060_1.jpg",
+    "src": [
+      900,
+      602
+    ],
+    "bytes": 119078,
+    "unique": true
+  },
+  "xm_spot_13": {
+    "name": "五缘湾湿地公园",
+    "url": "https://img04.sogoucdn.com/v2/thumb/retype_exclude_gif/ext/awj/q/85?appid=200698&url=https%3A%2F%2Fpic.baike.soso.com%2Fugc%2Fbaikepic2%2F0%2Fori-20230414161229-1245139304_jpeg_4288_2848_824048.jpg%2F0",
+    "src": [
+      2000,
+      1328
+    ],
+    "bytes": 244189,
+    "unique": true
+  },
+  "xm_spot_14": {
+    "name": "观音山沙滩",
+    "url": "https://p4.itc.cn/q_70/images03/20211007/2d8e3bd3a14b41a59beca1eecc016296.jpeg",
+    "src": [
+      1080,
+      720
+    ],
+    "bytes": 118735,
+    "unique": true
+  },
+  "xm_food_01": {
+    "name": "沙茶面",
+    "url": "https://inews.gtimg.com/om_bt/OfxMnCpCUBsp7zHeJ084G-wrLrGp-hiyIVaTWQAdqumX4AA/641",
+    "src": [
+      694,
+      521
+    ],
+    "bytes": 55800,
+    "unique": true,
+    "replaced": true
+  },
+  "xm_food_02": {
+    "name": "土笋冻",
+    "url": "https://inews.gtimg.com/om_bt/OCrYTZ2xc-UuifYT-MzUni3jvitmxqAKKivion3MkXqpMAA/641",
+    "src": [
+      960,
+      535
+    ],
+    "bytes": 55379,
+    "unique": true
+  },
+  "xm_food_03": {
+    "name": "海蛎煎",
+    "url": "https://i2.chuimg.com/1a145c904c5343a8b8b7f798cdcb35fd_1632w_1224h.jpg?imageView2/1/w/800/h/600/q/75/format/jpg",
+    "src": [
+      800,
+      600
+    ],
+    "bytes": 95200,
+    "unique": true
+  },
+  "xm_food_04": {
+    "name": "面线糊",
+    "url": "https://q7.itc.cn/q_70/images05/20260310/a6f0359f7cb14564a03743527afee8de.png",
+    "src": [
+      1080,
+      720
+    ],
+    "bytes": 85109,
+    "unique": true
+  },
+  "xm_food_05": {
+    "name": "鱼丸汤",
+    "url": "https://rmrbcmsonline.peopleapp.com/upload/zw/bjh_image/1557391978_1c9c6bd31097d1028a04653bcd1b18fb.png",
+    "src": [
+      897,
+      540
+    ],
+    "bytes": 70706,
+    "unique": true
+  },
+  "xm_food_06": {
+    "name": "烧肉粽",
+    "url": "https://p6.itc.cn/images01/20210614/37013074af5e45bd9b71bee2caa53f98.jpeg",
+    "src": [
+      1280,
+      914
+    ],
+    "bytes": 114041,
+    "unique": true
+  },
+  "xm_food_07": {
+    "name": "芋包",
+    "url": "http://dingyue.ws.126.net/2024/0116/f0cf107dj00s7c3kt00e2d00324021gm.jpg",
+    "src": [
+      3964,
+      2644
+    ],
+    "bytes": 132990,
+    "unique": true
+  },
+  "xm_food_08": {
+    "name": "五香卷",
+    "url": "https://q2.itc.cn/q_70/images03/20240115/3ffb971cceea4d0e8c5dfaafa141626c.jpeg",
+    "src": [
+      1080,
+      1465
+    ],
+    "bytes": 220302,
+    "unique": true
+  },
+  "xm_food_09": {
+    "name": "麻糍",
+    "url": "https://p5.itc.cn/images01/20220415/d657941bdf0d4913aaffeb51ecbdea60.png",
+    "src": [
+      1080,
+      1620
+    ],
+    "bytes": 185086,
+    "unique": true
+  },
+  "xm_food_10": {
+    "name": "姜母鸭",
+    "url": "https://img1.xcarimg.com/aikahao/9e/6d/9e6dd2ac8997d30e04fc27dd0a14b19f.jpeg-w852wm0.jpg",
+    "src": [
+      852,
+      558
+    ],
+    "bytes": 91433,
+    "unique": true
+  },
+  "xm_food_11": {
+    "name": "白灼小管",
+    "url": "https://cdn.10100.com/content/20251202/b6791c53-073b-4dcd-8781-7cbed15fd56b_900x_wm.png",
+    "src": [
+      900,
+      675
+    ],
+    "bytes": 82427,
+    "unique": true,
+    "replaced": true
+  },
+  "xm_food_12": {
+    "name": "炒海瓜子",
+    "url": "https://dimg04.c-ctrip.com/images/01A6r120008vz5fom40E5.jpg_.webp?proc=source/tripcommunity&_fr=wc",
+    "src": [
+      912,
+      1216
+    ],
+    "bytes": 130993,
+    "unique": true
+  },
+  "xm_food_13": {
+    "name": "花生汤",
+    "url": "https://inews.gtimg.com/om_bt/O4G8S1U2HCS8Dph_6Gig6cG8KVHUeEr2bIj1DKjGGzLdIAA/1000",
+    "src": [
+      1000,
+      750
+    ],
+    "bytes": 82370,
+    "unique": true
+  },
+  "xm_food_14": {
+    "name": "石花冻",
+    "url": "https://www.zgjtb.com/photo/img/2024-10/24/436757_b9b6fa92-de7a-4b05-b103-c0f35d7abe57.jpg",
+    "src": [
+      960,
+      720
+    ],
+    "bytes": 50669,
+    "unique": true
+  },
+  "xm_food_15": {
+    "name": "马蹄酥",
+    "url": "https://picture01.52hrttpic.com/image/infoImage/202602/10/g6c033439185d491588b6a3bffde0cdf1.jpeg?1080x810",
+    "src": [
+      1080,
+      810
+    ],
+    "bytes": 105467,
+    "unique": true,
+    "replaced": true
+  },
+  "xm_food_16": {
+    "name": "铁观音",
+    "url": "https://q8.itc.cn/q_70/images03/20240318/c04bfca7016c43aba56311ea0345c774.jpeg",
+    "src": [
+      750,
+      545
+    ],
+    "bytes": 68191,
+    "unique": true
+  }
+}

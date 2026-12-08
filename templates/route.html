@@ -5,11 +5,20 @@
 {% block content %}
 <h1>出行规划</h1>
 
+<!-- 城市切换：只列已收录交通数据的城市，切换后线网/景点/美食一起换 -->
+<div class="city-tabs">
+    {% for c in cities if c.enabled %}
+    <a class="city-tab {% if c.code == city_code %}active{% endif %}"
+       href="{{ url_for('route.route_index', tab=tab, city=c.code) }}">{{ c.name }}</a>
+    {% endfor %}
+    <span class="city-tabs-note">{{ city_name }} · 地铁 + 站点周边景点美食</span>
+</div>
+
 {% if map_data %}
 <!-- 城市地图：地铁线网 + 点选起终点 -->
 <div class="map-card">
     <div class="map-head">
-        <h2>南京地铁线网</h2>
+        <h2>{{ city_name }}地铁线网</h2>
         <p class="map-hint">点任意站点看它属于哪条线、周边有什么景点和美食，再一键设为起点或终点 · 已收录 {{ map_data.station_count }} 个站点、{{ map_data.spots|length }} 个景点 · 地图可拖动，放大后显示全部站名</p>
     </div>
     <div id="cityMap" class="city-map"></div>
@@ -40,34 +49,36 @@
 <!-- 板块内三页签 -->
 <div class="tab-bar">
     <a class="tab {% if tab == 'query' %}active{% endif %}"
-       href="{{ url_for('route.route_index', tab='query') }}">线路查询</a>
+       href="{{ url_for('route.route_index', tab='query', city=city_code) }}">线路查询</a>
     <a class="tab {% if tab == 'manual' %}active{% endif %}"
-       href="{{ url_for('route.route_index', tab='manual') }}">自选路线</a>
+       href="{{ url_for('route.route_index', tab='manual', city=city_code) }}">自选路线</a>
     <a class="tab {% if tab == 'recommend' %}active{% endif %}"
-       href="{{ url_for('route.route_index', tab='recommend') }}">需求推荐</a>
+       href="{{ url_for('route.route_index', tab='recommend', city=city_code) }}">需求推荐</a>
 </div>
 
 {% if not available %}
-<div class="route-empty">所选城市的交通数据暂未收录，目前仅支持南京，其他城市即将上线。</div>
+<div class="route-empty">所选城市的交通数据暂未收录，目前支持南京、厦门，其他城市即将上线。</div>
 {% endif %}
 
 {# ============ 页签一：线路查询（地铁 / 公交） ============ #}
 {% if tab == 'query' and available %}
 <div class="sub-tab-bar">
     <a class="sub-tab {% if q_transit == 'subway' %}active{% endif %}"
-       href="{{ url_for('route.route_index', tab='query', transit='subway') }}">地铁</a>
+       href="{{ url_for('route.route_index', tab='query', transit='subway', city=city_code) }}">地铁</a>
     <a class="sub-tab {% if q_transit == 'bus' %}active{% endif %}"
-       href="{{ url_for('route.route_index', tab='query', transit='bus') }}">公交</a>
+       href="{{ url_for('route.route_index', tab='query', transit='bus', city=city_code) }}">公交</a>
 </div>
 
 {% if q_transit == 'bus' %}
 <form class="search-form" method="get" action="{{ url_for('route.route_index') }}">
     <input type="hidden" name="tab" value="query">
     <input type="hidden" name="transit" value="bus">
+    <input type="hidden" name="city" value="{{ city_code }}">
     <input type="text" name="keyword" value="{{ q_keyword }}" placeholder="输入公交线路，如：1路">
     <button type="submit">搜索</button>
 </form>
 
+{% if bus_lines %}
 <table class="data-table">
     <thead>
         <tr><th>线路</th><th>起点站</th><th>终点站</th><th>运营时间</th><th>详情</th></tr>
@@ -81,17 +92,19 @@
             <td>{{ line.first_time or '-' }} — {{ line.last_time or '-' }}</td>
             <td><a href="{{ url_for('transit.bus_detail', line_id=line.id) }}">查看站点</a></td>
         </tr>
-    {% else %}
-        <tr><td colspan="5">暂无匹配线路</td></tr>
     {% endfor %}
     </tbody>
 </table>
+{% else %}
+<p class="route-empty">{{ city_name }}的公交线路还在整理，先看地铁线网和站点周边推荐。</p>
+{% endif %}
 
 {% else %}
 <form class="search-form" method="get" action="{{ url_for('route.route_index') }}">
     <input type="hidden" name="tab" value="query">
     <input type="hidden" name="transit" value="subway">
-    <input type="text" name="keyword" value="{{ q_keyword }}" placeholder="输入站点名，如：新街口">
+    <input type="hidden" name="city" value="{{ city_code }}">
+    <input type="text" name="keyword" value="{{ q_keyword }}" placeholder="输入站点名，如：{{ '镇海路' if city_code == 'xiamen' else '新街口' }}">
     <button type="submit">搜索</button>
 </form>
 
@@ -118,8 +131,8 @@
                 {% else %}<span class="muted">—</span>{% endif %}
             </td>
             <td>
-                <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', origin=s.station_name) }}">设为起点</a>
-                <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', destination=s.station_name) }}">设为终点</a>
+                <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', city=city_code, origin=s.station_name) }}">设为起点</a>
+                <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', city=city_code, destination=s.station_name) }}">设为终点</a>
             </td>
         </tr>
     {% endfor %}

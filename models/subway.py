@@ -6,6 +6,7 @@ class SubwayLine(db.Model):
     __tablename__ = "subway_line"
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    city_code = db.Column(db.String(20), nullable=False, default="nanjing", index=True, comment="所属城市编码")
     line_name = db.Column(db.String(50), nullable=False, comment="线路名称，如1号线")
     line_color = db.Column(db.String(20), comment="线路颜色")
 

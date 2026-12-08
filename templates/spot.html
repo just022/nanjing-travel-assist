@@ -5,6 +5,15 @@
 {% block content %}
 <h1>热门景点</h1>
 
+<!-- 城市切换：两个城市的景点各成一套 -->
+<div class="city-tabs">
+    {% for code, name in cities %}
+    <a class="city-tab {% if code == city_code %}active{% endif %}"
+       href="{{ url_for('spot.spot_index', city=code) }}">{{ name }}</a>
+    {% endfor %}
+    <span class="city-tabs-note">{{ city_name }}共 {{ spots|length }} 处</span>
+</div>
+
 <div class="spot-list">
     {% for spot in spots %}
     <div class="card">

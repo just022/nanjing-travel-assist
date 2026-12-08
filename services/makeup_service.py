@@ -6,17 +6,23 @@ import os
 
 IMG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "images")
 
-# 天气结果短时缓存：避免每次打开页面都同步请求外部接口造成卡顿
-_WEATHER_CACHE = {"data": None, "ts": 0}
-_GEO_CACHE = {"loc": None}  # 经纬度基本不变，缓存地理编码结果，省去每次首次的 geo 请求
+# 天气结果短时缓存：避免每次打开页面都同步请求外部接口造成卡顿（按城市分别缓存）
+_WEATHER_CACHE = {}
+_GEO_CACHE = {}  # 经纬度基本不变，缓存地理编码结果，省去每次首次的 geo 请求
 CACHE_TTL = 300  # 秒，5 分钟内复用缓存天气
 HTTP_TIMEOUT = 6  # 单次请求超时，超时即换下一个数据源，避免长时间阻塞
 
-# 数据源一：国内天气接口（南京城市编码 101190101），直连快、无需 key
-ITBOY_URL = "http://t.weather.itboy.net/api/weather/city/101190101"
+# 城市 -> 天气数据源参数（国内接口城市编码 + Open-Meteo 英文城市名）
+CITY_WEATHER = {
+    "nanjing": {"itboy": "101190101", "en": "Nanjing", "cn": "南京"},
+    "xiamen": {"itboy": "101230201", "en": "Xiamen", "cn": "厦门"},
+}
+
+# 数据源一：国内天气接口，直连快、无需 key
+ITBOY_URL = "http://t.weather.itboy.net/api/weather/city/{code}"
 
 # 数据源二（备用）：Open-Meteo，海外域名，部分地区 TCP 不可达
-GEO_URL = "https://geocoding-api.open-meteo.com/v1/search?name=Nanjing&count=1&language=zh"
+GEO_URL = "https://geocoding-api.open-meteo.com/v1/search?name={name}&count=1&language=zh"
 WEATHER_URL = (
     "https://api.open-meteo.com/v1/forecast?"
     "latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,"
@@ -134,9 +140,10 @@ def _text_to_code(text):
     return 2
 
 
-def _weather_from_itboy():
+def _weather_from_itboy(city_code="nanjing"):
     """数据源一：国内天气接口，返回实时温湿度与当日天气现象。"""
-    data = _get_json(ITBOY_URL)
+    meta = CITY_WEATHER.get(city_code, CITY_WEATHER["nanjing"])
+    data = _get_json(ITBOY_URL.format(code=meta["itboy"]))
     cur = data["data"]
     today = (cur.get("forecast") or [{}])[0]
     text = (today.get("type") or "").strip() or "多云"
@@ -155,19 +162,20 @@ def _weather_from_itboy():
         "weather_text": text,
         "high": today.get("high", ""),
         "low": today.get("low", ""),
-        "city": (data.get("cityInfo") or {}).get("city", "南京"),
+        "city": (data.get("cityInfo") or {}).get("city", meta["cn"]),
         "fallback": False,
         "source": "国内天气接口",
     }
 
 
-def _weather_from_openmeteo():
+def _weather_from_openmeteo(city_code="nanjing"):
     """数据源二（备用）：Open-Meteo，海外域名在部分网络下不可达。"""
-    loc = _GEO_CACHE["loc"]
+    meta = CITY_WEATHER.get(city_code, CITY_WEATHER["nanjing"])
+    loc = _GEO_CACHE.get(city_code)
     if loc is None:
-        geo = _get_json(GEO_URL)
+        geo = _get_json(GEO_URL.format(name=meta["en"]))
         loc = geo["results"][0]
-        _GEO_CACHE["loc"] = loc
+        _GEO_CACHE[city_code] = loc
     lat, lon = loc["latitude"], loc["longitude"]
     data = _get_json(WEATHER_URL.format(lat=lat, lon=lon))
     cur = data["current"]
@@ -182,38 +190,44 @@ def _weather_from_openmeteo():
         "weather_text": WEATHER_MAP.get(code, "未知"),
         "high": "",
         "low": "",
-        "city": loc.get("name", "南京"),
+        "city": meta["cn"],
         "fallback": False,
         "source": "Open-Meteo",
     }
 
 
-def get_nanjing_weather():
-    """获取南京当前天气：多数据源依次降级，5 分钟内复用缓存，全部失败才用示例数据。"""
+def get_city_weather(city_code="nanjing"):
+    """获取指定城市当前天气：多数据源依次降级，5 分钟内复用缓存，全部失败才用示例数据。"""
     now = time.time()
-    if _WEATHER_CACHE["data"] and now - _WEATHER_CACHE["ts"] < CACHE_TTL:
-        return dict(_WEATHER_CACHE["data"])
+    cache = _WEATHER_CACHE.get(city_code)
+    if cache and now - cache["ts"] < CACHE_TTL:
+        return dict(cache["data"])
 
     for fetch in (_weather_from_itboy, _weather_from_openmeteo):
         try:
-            weather = fetch()
+            weather = fetch(city_code)
             if weather and weather.get("temperature") is not None:
-                _WEATHER_CACHE["data"] = weather
-                _WEATHER_CACHE["ts"] = now
+                _WEATHER_CACHE[city_code] = {"data": weather, "ts": now}
                 return dict(weather)
         except Exception:
             continue  # 当前源不可用，换下一个
 
+    meta = CITY_WEATHER.get(city_code, CITY_WEATHER["nanjing"])
     weather = dict(FALLBACK_WEATHER)
+    weather["city"] = meta["cn"]
     weather["fallback"] = True
     weather["source"] = "示例数据"
     weather["wind_text"] = ""
     weather["wind_level"] = ""
     weather["high"] = ""
     weather["low"] = ""
-    _WEATHER_CACHE["data"] = weather
-    _WEATHER_CACHE["ts"] = now
+    _WEATHER_CACHE[city_code] = {"data": weather, "ts": now}
     return weather
+
+
+def get_nanjing_weather():
+    """兼容旧调用：等同于取南京天气。"""
+    return get_city_weather("nanjing")
 
 
 def _skin_type_tip(skin_type):
