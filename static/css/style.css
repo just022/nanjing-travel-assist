@@ -2475,6 +2475,110 @@ select:focus,
     flex: 0 1 auto;
 }
 
+/* 站点面板：点地图上的站点后展开，回答「这站有什么」 */
+.station-panel {
+    position: relative;
+    margin-top: 12px;
+    padding: 14px 16px 12px;
+    background: #fdfaf7;
+    border: 1px solid var(--ins-line);
+    border-radius: 14px;
+}
+
+.sp-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    color: #b3a49a;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sp-close:hover {
+    color: var(--ins-clay-dark);
+}
+
+.sp-head h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ins-ink);
+    margin-bottom: 8px;
+    padding-right: 24px;
+}
+
+.sp-lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.sp-line {
+    padding: 2px 10px;
+    font-size: 11.5px;
+    border-radius: 999px;
+    color: #7c716a;
+    background: var(--ins-blush-soft);
+    border: 1px solid var(--ins-line);
+}
+
+.sp-badge {
+    padding: 2px 10px;
+    font-size: 11.5px;
+    border-radius: 999px;
+    color: #9c7a6c;
+    background: #f7ece8;
+}
+
+.sp-block {
+    margin-bottom: 8px;
+}
+
+.sp-title {
+    font-size: 12.5px;
+    color: #9a8b82;
+    margin-bottom: 4px;
+}
+
+.sp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sp-links a {
+    color: var(--ins-clay-dark);
+}
+
+.sp-empty {
+    font-size: 12.5px;
+    color: #b3a49a;
+}
+
+.sp-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.sp-actions .map-btn {
+    margin-left: 0;
+    padding: 7px 16px;
+    font-size: 13px;
+}
+
+.map-btn.is-picked {
+    background: var(--ins-clay-dark);
+    color: #fff;
+}
+
 @media (max-width: 680px) {
     .nav {
         padding: 10px 14px;

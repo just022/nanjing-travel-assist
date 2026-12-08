@@ -1,5 +1,6 @@
 # services/map_service.py
 # 出行板块的城市地图数据：地铁线网坐标、站点汇总、景点打点、规划路径高亮
+from models.food import FoodSpecialty
 from models.spot import ScenicSpot
 from models.subway import SubwayLine, SubwayStation
 
@@ -92,8 +93,24 @@ def get_map_data():
         "lines": line_payload,
         "stations": stations,
         "spots": _spot_points(station_index),
+        "foods": _food_points(station_index),
         "station_count": len(stations),
     }
+
+
+def _food_points(station_index):
+    """美食打点：沿用「最近地铁站」，用于站点面板里列出这站能吃什么。"""
+    points = []
+    for food in FoodSpecialty.query.order_by(FoodSpecialty.sort).all():
+        st_name = resolve_station(food.nearest_station, station_index)
+        if not st_name:
+            continue
+        points.append({
+            "id": food.id,
+            "name": food.food_name,
+            "station": st_name,
+        })
+    return points
 
 
 def _spot_points(station_index):
@@ -113,6 +130,7 @@ def _spot_points(station_index):
                 "value": [spot.lng, spot.lat],
                 "approx": False,
                 "station": spot.nearest_station,
+                "key": resolve_station(spot.nearest_station, station_index),
             })
             continue
         st_name = resolve_station(spot.nearest_station, station_index)
@@ -124,6 +142,7 @@ def _spot_points(station_index):
             "value": station_index[st_name]["value"],
             "approx": True,
             "station": st_name,
+            "key": st_name,
         })
     return points
 

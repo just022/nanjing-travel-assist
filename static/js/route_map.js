@@ -24,10 +24,93 @@
         picked.origin = q.get('origin') || '';
         picked.dest = q.get('destination') || '';
     })();
+    // 支持 ?station=新街口 直接打开该站的详情面板，方便分享和外部链接
+    var presetStation = new URLSearchParams(window.location.search).get('station') || '';
     var originEl = document.getElementById('mapOrigin');
     var destEl = document.getElementById('mapDest');
     var planBtn = document.getElementById('mapPlan');
     var resetBtn = document.getElementById('mapReset');
+
+    // 站点面板：点站点看所属线路、这站能去哪、附近吃什么
+    var panel = document.getElementById('stationPanel');
+    var spNameEl = document.getElementById('spName');
+    var spLinesEl = document.getElementById('spLines');
+    var spSpotsEl = document.getElementById('spSpots');
+    var spFoodsEl = document.getElementById('spFoods');
+    var spCloseEl = document.getElementById('spClose');
+    var spOriginEl = document.getElementById('spOrigin');
+    var spDestEl = document.getElementById('spDest');
+    var activeStation = '';
+
+    var stationByName = {};
+    data.stations.forEach(function (s) { stationByName[s.name] = s; });
+
+    var spotsAt = {}, foodsAt = {};
+    (data.spots || []).forEach(function (s) {
+        var key = s.key || s.station;
+        if (!key) return;
+        (spotsAt[key] = spotsAt[key] || []).push(s);
+    });
+    (data.foods || []).forEach(function (f) {
+        if (!f.station) return;
+        (foodsAt[f.station] = foodsAt[f.station] || []).push(f);
+    });
+
+    function linkList(items, hrefPrefix) {
+        return items.map(function (it) {
+            return '<a href="' + hrefPrefix + it.id + '">' + it.name + '</a>';
+        }).join('');
+    }
+
+    function showStation(name) {
+        var st = stationByName[name];
+        if (!st || !panel) return;
+        activeStation = name;
+        spNameEl.textContent = name;
+        spLinesEl.innerHTML = st.lines.map(function (l) {
+            return '<span class="sp-line">' + l + '</span>';
+        }).join('') + (st.transfer ? '<span class="sp-badge">换乘站</span>' : '');
+
+        var spots = spotsAt[name] || [];
+        spSpotsEl.innerHTML = spots.length
+            ? '<p class="sp-title">可去景点 · ' + spots.length + '</p><p class="sp-links">' + linkList(spots, '/spot/') + '</p>'
+            : '<p class="sp-empty">这站周边暂未收录景点，可点地图上的图钉看详情</p>';
+
+        var foods = foodsAt[name] || [];
+        spFoodsEl.innerHTML = foods.length
+            ? '<p class="sp-title">附近能吃 · ' + foods.length + '</p><p class="sp-links">' + linkList(foods, '/food/') + '</p>'
+            : '<p class="sp-empty">这站周边暂未收录美食</p>';
+
+        spOriginEl.classList.toggle('is-picked', picked.origin === name);
+        spDestEl.classList.toggle('is-picked', picked.dest === name);
+        panel.hidden = false;
+    }
+
+    if (spCloseEl) {
+        spCloseEl.addEventListener('click', function () {
+            panel.hidden = true;
+            activeStation = '';
+        });
+    }
+    if (spOriginEl) {
+        spOriginEl.addEventListener('click', function () {
+            if (!activeStation) return;
+            picked.origin = activeStation;
+            if (picked.dest === activeStation) picked.dest = '';
+            refreshLabels();
+            showStation(activeStation);
+        });
+    }
+    if (spDestEl) {
+        spDestEl.addEventListener('click', function () {
+            if (!activeStation) return;
+            picked.dest = activeStation;
+            if (picked.origin === activeStation) picked.origin = '';
+            refreshLabels();
+            showStation(activeStation);
+            if (picked.origin && picked.dest) go();
+        });
+    }
 
     // 视野按站点分布收紧，不把整个南京（含高淳溧水）都画进来
     var lngs = data.stations.map(function (s) { return s.value[0]; });
@@ -141,7 +224,15 @@
             symbolSize: 5,
             data: data.stations.filter(function (s) { return !s.transfer; }),
             itemStyle: { color: '#fffdfb', borderColor: '#c8ab9d', borderWidth: 1.2 },
-            emphasis: { scale: 1.6, itemStyle: { borderColor: '#a8867a' } }
+            emphasis: { scale: 1.6, itemStyle: { borderColor: '#a8867a' } },
+            label: {
+                show: false,
+                position: 'bottom',
+                distance: 3,
+                formatter: '{b}',
+                color: '#9a8b82',
+                fontSize: 9
+            }
         });
 
         // 景点打点：图钉浮在站点之上，点击进详情页
@@ -185,6 +276,32 @@
         }
 
         option.series.push({
+            name: '枢纽站',
+            type: 'scatter',
+            coordinateSystem: 'geo',
+            z: 7,
+            symbolSize: 9,
+            data: (function () {
+                var HUB = ['新街口', '南京站', '南京南站', '夫子庙'];
+                return data.stations.filter(function (s) {
+                    return s.transfer && HUB.indexOf(s.name) >= 0;
+                });
+            })(),
+            itemStyle: { color: '#fffdfb', borderColor: '#8f6152', borderWidth: 2 },
+            emphasis: { scale: 1.4 },
+            // 枢纽站常显站名，给缩小状态一个参照物；放大后所有站名一起出现
+            label: {
+                show: true,
+                position: 'bottom',
+                distance: 4,
+                formatter: '{b}',
+                color: '#6f625b',
+                fontSize: 10,
+                fontWeight: 600
+            }
+        });
+
+        option.series.push({
             name: '换乘站',
             type: 'scatter',
             coordinateSystem: 'geo',
@@ -192,7 +309,16 @@
             symbolSize: 9,
             data: data.stations.filter(function (s) { return s.transfer; }),
             itemStyle: { color: '#fffdfb', borderColor: '#a8867a', borderWidth: 1.8 },
-            emphasis: { scale: 1.4, itemStyle: { color: '#f8e9e2' } }
+            emphasis: { scale: 1.4, itemStyle: { color: '#f8e9e2' } },
+            // 换乘站常显站名，其余站在点击后的面板里看；放大后所有站名一起出现
+            label: {
+                show: false,
+                position: 'bottom',
+                distance: 3,
+                formatter: '{b}',
+                color: '#8d857f',
+                fontSize: 9
+            }
         });
 
         // 规划结果高亮
@@ -315,25 +441,31 @@
                 return;
             }
             if (p.seriesType !== 'scatter' || p.seriesName === '本次途经站点') return;
-            var name = p.name;
-            if (!name) return;
-            // 先点起点、再点终点；两个都选好后再点则重设起点
-            if (!picked.origin || (picked.origin && picked.dest)) {
-                picked.origin = name;
-                picked.dest = '';
-            } else if (name === picked.origin) {
-                return;
-            } else {
-                picked.dest = name;
-            }
-            refreshLabels();
-            if (picked.origin && picked.dest) go();
+            if (p.name) showStation(p.name);
         });
 
         window.addEventListener('resize', function () {
             chart.resize();
             fanOutSpots();
         });
+
+        // 放大到 1.3 倍以上才铺满站名，否则小图上文字会互相压住
+        var labelsOn = false;
+        function syncLabels() {
+            var opt = chart.getOption();
+            var z = (opt.geo && opt.geo[0] && opt.geo[0].zoom) || 1;
+            var want = z > 1.3;
+            if (want === labelsOn) return;
+            labelsOn = want;
+            chart.setOption({
+                series: [
+                    { name: '站点', label: { show: want } },
+                    { name: '换乘站', label: { show: want } }
+                ]
+            });
+        }
+        chart.on('georoam', syncLabels);
+
         return chart;
     }
 
@@ -353,6 +485,7 @@
         .then(function (geo) {
             echarts.registerMap('nanjing', geo);
             buildChart();
+            if (presetStation) showStation(presetStation);
         })
         .catch(function () {
             chartEl.innerHTML = '<p class="map-fallback">地图底图加载失败，可改用下方下拉框选择站点。</p>';

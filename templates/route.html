@@ -10,9 +10,24 @@
 <div class="map-card">
     <div class="map-head">
         <h2>南京地铁线网</h2>
-        <p class="map-hint">点地铁站点设为起点，再点一个设为终点 · 已收录 {{ map_data.station_count }} 个站点、{{ map_data.spots|length }} 个景点（点景点图钉可看详情） · 地图可拖动、缩放细看</p>
+        <p class="map-hint">点任意站点看它属于哪条线、周边有什么景点和美食，再一键设为起点或终点 · 已收录 {{ map_data.station_count }} 个站点、{{ map_data.spots|length }} 个景点 · 地图可拖动，放大后显示全部站名</p>
     </div>
     <div id="cityMap" class="city-map"></div>
+
+    <!-- 点站点后展开的站点面板：线路、可去景点、附近美食 -->
+    <div class="station-panel" id="stationPanel" hidden>
+        <button type="button" class="sp-close" id="spClose" aria-label="关闭">×</button>
+        <div class="sp-head">
+            <h3 id="spName">—</h3>
+            <div class="sp-lines" id="spLines"></div>
+        </div>
+        <div class="sp-block" id="spSpots"></div>
+        <div class="sp-block" id="spFoods"></div>
+        <div class="sp-actions">
+            <button type="button" class="map-btn" id="spOrigin">设为起点</button>
+            <button type="button" class="map-btn map-btn-ghost" id="spDest">设为终点</button>
+        </div>
+    </div>
     <div class="map-picks">
         <span class="badge">起点 <b id="mapOrigin">未选择</b></span>
         <span class="badge">终点 <b id="mapDest">未选择</b></span>
