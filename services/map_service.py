@@ -129,14 +129,21 @@ def _spot_points(station_index):
 
 
 def route_highlight(result):
-    """从规划结果里取出地铁段的站点顺序，供地图高亮。"""
+    """从规划结果里取出完整行程的站点顺序，供地图高亮。
+
+    地铁段用实线画，公交段用虚线连，二者都并入同一条 path，
+    这样地图上的起点、终点和用户选择的站点始终一致。
+    """
     if not result or not result.get("found"):
-        return []
-    names = []
+        return {"path": [], "bus_hops": []}
+    path, hops = [], []
     for seg in result.get("segments", []):
-        if seg.get("kind") != "地铁":
+        stations = seg.get("stations") or []
+        if not stations:
             continue
-        for name in seg.get("stations", []):
-            if not names or names[-1] != name:
-                names.append(name)
-    return names
+        if seg.get("kind") == "公交" and len(stations) >= 2:
+            hops.append([stations[0], stations[-1]])
+        for name in stations:
+            if not path or path[-1] != name:
+                path.append(name)
+    return {"path": path, "bus_hops": hops}

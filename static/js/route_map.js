@@ -9,7 +9,10 @@
     if (!dataEl) return;
 
     var data = JSON.parse(dataEl.textContent);
-    var highlight = hiEl ? JSON.parse(hiEl.textContent) : [];
+    var hi = hiEl ? JSON.parse(hiEl.textContent) : null;
+    // 兼容旧格式（纯数组）与现在的 {path, bus_hops}
+    var highlight = Array.isArray(hi) ? hi : ((hi && hi.path) || []);
+    var busHops = (hi && hi.bus_hops) || [];
 
     var coords = {};
     data.stations.forEach(function (s) { coords[s.name] = s.value; });
@@ -47,7 +50,9 @@
     }
 
     function buildChart() {
-        var chart = echarts.init(chartEl, null, { renderer: 'canvas' });
+        // 按设备像素比放大画布再降采样：默认 1x 时线条与圆点会发虚
+        var dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+        var chart = echarts.init(chartEl, null, { renderer: 'canvas', devicePixelRatio: dpr });
         chartEl.__chart = chart;   // 便于自动化测试取像素坐标
         var option = {
             backgroundColor: 'transparent',
@@ -92,13 +97,14 @@
             geo: {
                 map: 'nanjing',
                 roam: true,
+                scaleLimit: { min: 0.9, max: 8 },
                 boundingCoords: bounds,
-                layoutCenter: ['50%', '44%'],
-                layoutSize: '126%',
+                layoutCenter: ['50%', '47%'],
+                layoutSize: '132%',
                 silent: true,
                 itemStyle: {
                     areaColor: '#fbf6f0',
-                    borderColor: '#f2eae2',
+                    borderColor: '#ecdfd3',
                     borderWidth: 1
                 },
                 emphasis: { disabled: true }
@@ -118,9 +124,11 @@
                 data: [{ coords: line.points }],
                 lineStyle: {
                     color: line.soft_color,
-                    width: 3,
-                    opacity: 0.9,
-                    cap: 'round'
+                    width: 3.4,
+                    opacity: 0.95,
+                    cap: 'round',
+                    shadowColor: 'rgba(255, 253, 251, 0.95)',
+                    shadowBlur: 4
                 }
             });
         });
@@ -130,9 +138,9 @@
             type: 'scatter',
             coordinateSystem: 'geo',
             z: 5,
-            symbolSize: 6,
+            symbolSize: 5,
             data: data.stations.filter(function (s) { return !s.transfer; }),
-            itemStyle: { color: '#fffdfb', borderColor: '#cbb0a3', borderWidth: 1.5 },
+            itemStyle: { color: '#fffdfb', borderColor: '#c8ab9d', borderWidth: 1.2 },
             emphasis: { scale: 1.6, itemStyle: { borderColor: '#a8867a' } }
         });
 
@@ -144,7 +152,7 @@
                 coordinateSystem: 'geo',
                 z: 7,
                 symbol: 'pin',
-                symbolSize: 14,
+                symbolSize: 13,
                 symbolOffset: [0, -8],
                 data: data.spots.map(function (s) {
                     // 没有真实坐标、按最近地铁站定位的景点用浅色图钉，和精确位置区分开
@@ -181,9 +189,9 @@
             type: 'scatter',
             coordinateSystem: 'geo',
             z: 6,
-            symbolSize: 11,
+            symbolSize: 9,
             data: data.stations.filter(function (s) { return s.transfer; }),
-            itemStyle: { color: '#fffdfb', borderColor: '#a8867a', borderWidth: 2 },
+            itemStyle: { color: '#fffdfb', borderColor: '#a8867a', borderWidth: 1.8 },
             emphasis: { scale: 1.4, itemStyle: { color: '#f8e9e2' } }
         });
 
@@ -200,12 +208,34 @@
                 data: [{ coords: hiPoints }],
                 lineStyle: {
                     color: '#8f6152',
-                    width: 5,
+                    width: 5.5,
                     opacity: 1,
                     cap: 'round',
                     
                 }
             });
+            // 公交换乘段：地图上是地铁线网，公交段用虚线弧线连，避免被误认为地铁
+            if (busHops.length) {
+                option.series.push({
+                    name: '公交换乘段',
+                    type: 'lines',
+                    coordinateSystem: 'geo',
+                    polyline: true,
+                    silent: true,
+                    z: 8,
+                    data: busHops.map(function (h) {
+                        return { coords: [coords[h[0]], coords[h[1]]] };
+                    }).filter(function (d) { return d.coords[0] && d.coords[1]; }),
+                    lineStyle: {
+                        color: '#8f6152',
+                        width: 2.4,
+                        opacity: 0.8,
+                        type: 'dashed',
+                        curveness: 0.18
+                    }
+                });
+            }
+
             option.series.push({
                 name: '本次途经站点',
                 type: 'scatter',
