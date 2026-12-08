@@ -8,3 +8,4 @@ from .bus import BusLine, BusStation
 from .spot import ScenicSpot
 from .city import City
 from .user import User, RouteFavorite
+from .interaction import RecEvent, Comment
