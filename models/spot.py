@@ -17,6 +17,9 @@ class ScenicSpot(db.Model):
     duration = db.Column(db.String(50), comment="建议游玩时长")
     tags = db.Column(db.String(200), comment="亮点标签，逗号分隔")
     nearest_station = db.Column(db.String(50), comment="最近公交/地铁站点名，用于路线规划")
+    # 地图打点用，暂未填充数据，留作后续扩展
+    lat = db.Column(db.Float, comment="纬度")
+    lng = db.Column(db.Float, comment="经度")
 
     def to_dict(self):
         return {

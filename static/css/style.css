@@ -1631,6 +1631,100 @@ select:focus,
     border-radius: 16px;
 }
 
+/* ---------- 城市地图卡片 ---------- */
+.map-card {
+    background: var(--ins-card);
+    border: 1px solid var(--ins-line);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(178, 158, 146, 0.07);
+    padding: 18px 18px 14px;
+    margin-bottom: 22px;
+}
+
+.map-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin-bottom: 6px;
+}
+
+.map-head h2 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #5c5049;
+}
+
+.map-hint {
+    color: var(--ins-ink-2);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.city-map {
+    width: 100%;
+    height: 380px;
+}
+
+.map-fallback {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ins-ink-2);
+    font-size: 13px;
+    background: #fbf7f3;
+    border-radius: 14px;
+}
+
+.map-picks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--ins-line);
+}
+
+.map-picks .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-picks .badge b {
+    font-weight: 600;
+    color: #8f6a5c;
+}
+
+.map-btn {
+    margin-left: auto;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ins-clay);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.map-btn:hover {
+    background: var(--ins-clay-dark);
+}
+
+.map-btn-ghost {
+    margin-left: 0;
+    background: #f5efe9;
+    color: #7d7169;
+}
+
+.map-btn-ghost:hover {
+    background: #f2e9e1;
+}
+
 .itin-index {
     background: var(--ins-clay);
     letter-spacing: 0;
@@ -1853,6 +1947,14 @@ select:focus,
     .data-table {
         display: block;
         overflow-x: auto;
+    }
+
+    .city-map {
+        height: 300px;
+    }
+
+    .map-btn {
+        margin-left: 0;
     }
 }
 

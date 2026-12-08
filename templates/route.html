@@ -5,6 +5,23 @@
 {% block content %}
 <h1>出行规划</h1>
 
+{% if map_data %}
+<!-- 城市地图：地铁线网 + 点选起终点 -->
+<div class="map-card">
+    <div class="map-head">
+        <h2>南京地铁线网</h2>
+        <p class="map-hint">点地铁站点设为起点，再点一个设为终点 · 已收录 {{ map_data.station_count }} 个站点</p>
+    </div>
+    <div id="cityMap" class="city-map"></div>
+    <div class="map-picks">
+        <span class="badge">起点 <b id="mapOrigin">未选择</b></span>
+        <span class="badge">终点 <b id="mapDest">未选择</b></span>
+        <button type="button" class="map-btn" id="mapPlan">规划路线</button>
+        <button type="button" class="map-btn map-btn-ghost" id="mapReset">清空</button>
+    </div>
+</div>
+{% endif %}
+
 <!-- 板块内三页签 -->
 <div class="tab-bar">
     <a class="tab {% if tab == 'query' %}active{% endif %}"
@@ -348,5 +365,14 @@
     </div>
     {% endfor %}
 </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if map_data %}
+<script id="mapData" type="application/json">{{ map_data|tojson }}</script>
+<script id="mapHighlight" type="application/json">{{ map_highlight|tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/route_map.js') }}"></script>
 {% endif %}
 {% endblock %}

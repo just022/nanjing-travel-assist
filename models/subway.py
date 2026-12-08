@@ -32,6 +32,8 @@ class SubwayStation(db.Model):
     station_name = db.Column(db.String(50), nullable=False)
     sort = db.Column(db.Integer, nullable=False, comment="站点顺序")
     is_transfer = db.Column(db.SmallInteger, default=0, comment="是否换乘站 1是 0否")
+    lat = db.Column(db.Float, comment="纬度，地图打点用")
+    lng = db.Column(db.Float, comment="经度，地图打点用")
 
     def to_dict(self):
         return {
@@ -40,4 +42,6 @@ class SubwayStation(db.Model):
             "station_name": self.station_name,
             "sort": self.sort,
             "is_transfer": self.is_transfer,
+            "lat": self.lat,
+            "lng": self.lng,
         }

@@ -3,7 +3,7 @@
 from flask import Blueprint, render_template, request, session
 from services import (
     route_service, recommend_service, makeup_service,
-    subway_service, bus_service, spot_service,
+    subway_service, bus_service, spot_service, map_service,
 )
 
 route_bp = Blueprint("route", __name__, url_prefix="/route")
@@ -83,6 +83,9 @@ def route_index():
         subway_stations=subway_stations,
         bus_lines=bus_lines,
         station_spots=station_spots,
+        # 城市地图
+        map_data=map_service.get_map_data() if available else None,
+        map_highlight=map_service.route_highlight(manual_result),
         # 自选 / 推荐
         result=manual_result,
         stations=stations,
