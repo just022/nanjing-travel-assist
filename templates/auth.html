@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% set is_register = mode == 'register' %}
+{% block title %}{{ '注册' if is_register else '登录' }} - 出行辅助工具{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-title">{{ '创建账号' if is_register else '欢迎回来' }}</div>
+    <p class="auth-sub">
+        {% if is_register %}
+        注册后可以收藏出行路线，记录你的常用动线
+        {% else %}
+        登录后可以收藏出行路线，跨设备继续用
+        {% endif %}
+    </p>
+
+    <div class="auth-tabs">
+        <a class="{% if not is_register %}active{% endif %}"
+           href="{{ url_for('auth.login', next=next_url) }}">登录</a>
+        <a class="{% if is_register %}active{% endif %}"
+           href="{{ url_for('auth.register', next=next_url) }}">注册</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    {% if is_register %}
+    <form class="auth-form" method="post" action="{{ url_for('auth.register') }}">
+        <input type="hidden" name="next" value="{{ next_url or '' }}">
+        <label>用户名
+            <input type="text" name="username" autocomplete="username" required>
+            <span class="hint">用于登录，注册后不可修改</span>
+        </label>
+        <label>昵称（可选）
+            <input type="text" name="nickname" autocomplete="nickname">
+            <span class="hint">不填则默认使用用户名</span>
+        </label>
+        <label>密码
+            <input type="password" name="password" autocomplete="new-password" required>
+        </label>
+        <button type="submit">注册并登录</button>
+    </form>
+    {% else %}
+    <form class="auth-form" method="post" action="{{ url_for('auth.login') }}">
+        <input type="hidden" name="next" value="{{ next_url or '' }}">
+        <label>用户名
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>密码
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">登录</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

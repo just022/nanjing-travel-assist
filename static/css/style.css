@@ -1,12 +1,28 @@
 :root {
-    --blue: #4a90d9;
-    --blue-dark: #357abd;
-    --blue-light: #e8f1fb;
-    --pink: #f28bb4;
-    --pink-dark: #e56a9c;
-    --pink-light: #fdeef4;
-    --text: #333;
-    --bg: #f6f7fb;
+    /* 全站莫兰迪低饱和色板（与穿搭妆容板块同一套） */
+    --ins-bg: #faf7f3;
+    --ins-card: #fffdfb;
+    --ins-sand: #f4ede5;
+    --ins-blush: #ead4ce;
+    --ins-blush-soft: #f9f1ee;
+    --ins-mist: #dde5e8;
+    --ins-mist-soft: #eef3f4;
+    --ins-sage: #dee5d8;
+    --ins-clay: #bfa091;
+    --ins-clay-dark: #a8867a;
+    --ins-ink: #4f4a46;
+    --ins-ink-2: #8d857f;
+    --ins-line: #efe7df;
+
+    /* 旧变量名沿用，原有规则自动跟随新色板 */
+    --blue: var(--ins-clay);
+    --blue-dark: var(--ins-clay-dark);
+    --blue-light: var(--ins-mist-soft);
+    --pink: #d9b4a6;
+    --pink-dark: #b98a77;
+    --pink-light: var(--ins-blush-soft);
+    --text: var(--ins-ink);
+    --bg: var(--ins-bg);
 }
 
 * {
@@ -868,10 +884,6 @@ select {
    ============================================================ */
 
 /* 该页整体：导航与容器一起柔化，避免与板块配色割裂 */
-.ins-body {
-    background: #faf7f3;
-}
-
 .ins-body .nav {
     background: linear-gradient(90deg, #f8ede8 0%, #eef2f2 52%, #f4efe9 100%);
     border-bottom: 1px solid #f0e6df;
@@ -1172,6 +1184,596 @@ select {
     color: #a8867a;
     font-size: 13px;
     letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   全站 Ins 风皮肤
+   把穿搭妆容板块的低饱和语言铺到所有页面：
+   奶油底 + 柔和光晕、陶土主色、大圆角细描边、克制阴影
+   注意：本段必须排在所有窄屏媒体查询之前
+   ============================================================ */
+
+body {
+    font-family: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background:
+        radial-gradient(720px 340px at 0% 0%, #fbeee8 0%, rgba(251, 238, 232, 0) 60%),
+        radial-gradient(620px 320px at 100% 4%, #eaf1f2 0%, rgba(234, 241, 242, 0) 58%),
+        var(--ins-bg);
+    background-attachment: fixed;
+    color: var(--ins-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 导航：顶部吸附 + 半透明毛玻璃，内容滚动时有层次 */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 243, 0.86);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--ins-line);
+    padding: 14px 30px;
+    gap: 26px;
+}
+
+.nav-brand {
+    color: #6a5d56;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.nav-links a {
+    color: #7c716a;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin: 0 10px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--ins-clay-dark);
+    border-bottom-color: var(--ins-blush);
+}
+
+.nav-links a.is-active {
+    color: var(--ins-clay-dark);
+    border-bottom-color: var(--ins-clay);
+}
+
+.nav-user {
+    color: #a3938a;
+    font-size: 13.5px;
+    margin: 0 10px;
+}
+
+/* 主容器：奶油白卡片，圆角与板块内卡片统一 */
+.container {
+    width: min(960px, calc(100% - 32px));
+    margin: 28px auto 46px;
+    padding: 30px 28px 34px;
+    background: var(--ins-card);
+    border: 1px solid var(--ins-line);
+    border-radius: 20px;
+    box-shadow: 0 12px 34px rgba(178, 158, 146, 0.08);
+}
+
+.container h1 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    color: var(--ins-ink);
+    margin-bottom: 18px;
+}
+
+.container h2,
+.section-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: var(--ins-ink);
+}
+
+.container a {
+    color: var(--ins-clay-dark);
+}
+
+.container a:hover {
+    color: #8f6a5c;
+}
+
+/* 首页横幅 */
+.hero {
+    background:
+        radial-gradient(420px 200px at 12% 0%, #f9e6de 0%, rgba(249, 230, 222, 0) 70%),
+        linear-gradient(135deg, #f8efe9 0%, #f4ede5 46%, #eef3f4 100%);
+    border: 1px solid var(--ins-line);
+    border-radius: 18px;
+    padding: 40px 26px;
+    margin-bottom: 26px;
+}
+
+.hero h1 {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #5c5049;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--ins-ink-2);
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    line-height: 1.8;
+}
+
+/* 首页入口：三张卡各给一种低饱和底色，图标做成柔光块 */
+.entry-grid {
+    gap: 14px;
+}
+
+.entry-card {
+    border: 1px solid var(--ins-line);
+    border-radius: 16px;
+    background: var(--ins-card);
+    padding: 22px 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.entry-card:hover {
+    transform: translateY(-4px);
+    border-color: #e7d9ce;
+    box-shadow: 0 16px 32px rgba(178, 158, 146, 0.14);
+}
+
+.entry-blue {
+    background: linear-gradient(160deg, var(--ins-mist-soft) 0%, var(--ins-card) 72%);
+}
+
+.entry-pink {
+    background: linear-gradient(160deg, var(--ins-blush-soft) 0%, var(--ins-card) 72%);
+}
+
+.entry-sand {
+    background: linear-gradient(160deg, var(--ins-sand) 0%, var(--ins-card) 72%);
+}
+
+.entry-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 4px 12px rgba(178, 158, 146, 0.1);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.entry-card h3,
+.entry-pink h3 {
+    color: #5c5049;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+}
+
+.entry-card p {
+    color: var(--ins-ink-2);
+    font-size: 13px;
+    line-height: 1.75;
+    letter-spacing: 0.2px;
+}
+
+/* 各类卡片共用一套：细描边、大圆角、极轻阴影 */
+.card,
+.rec-card,
+.weather-card,
+.makeup-card,
+.segment {
+    background: var(--ins-card);
+    border: 1px solid var(--ins-line);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(178, 158, 146, 0.07);
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #e7d9ce;
+    box-shadow: 0 16px 32px rgba(178, 158, 146, 0.13);
+}
+
+.spot-img {
+    height: 172px;
+}
+
+.card-body {
+    padding: 14px 16px 16px;
+}
+
+.card h3 a {
+    color: var(--ins-ink);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.card h3 a:hover {
+    color: var(--ins-clay-dark);
+}
+
+.card .addr,
+.card .traffic,
+.rec-meta,
+.rec-traffic {
+    color: var(--ins-ink-2);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.rec-info h3 a {
+    color: var(--ins-ink);
+}
+
+.rec-reasons li {
+    color: #a8867a;
+    line-height: 1.9;
+}
+
+.rec-route {
+    background: #fbf7f3;
+    border-top: 1px dashed var(--ins-line);
+}
+
+/* 表单控件：奶油底 + 陶土色聚焦环 */
+.search-form {
+    flex-wrap: wrap;   /* 城市/起点/终点三个下拉在窄屏不再挤出容器 */
+}
+
+.search-form select {
+    flex: 1 1 150px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.search-form input,
+select,
+.auth-form input {
+    background: var(--ins-card);
+    border: 1px solid #e8ddd3;
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--ins-ink);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-form input:focus,
+select:focus,
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--ins-blush);
+    box-shadow: 0 0 0 3px rgba(234, 212, 206, 0.4);
+}
+
+.search-form button,
+.auth-form button,
+.fav-form button,
+.makeup-filter button {
+    background: var(--ins-clay);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.search-form button:hover,
+.auth-form button:hover,
+.fav-form button:hover,
+.makeup-filter button:hover {
+    background: var(--ins-clay-dark);
+}
+
+/* 数据表格 */
+.data-table {
+    font-size: 14px;
+}
+
+.data-table th {
+    background: var(--ins-sand);
+    color: #6f6157;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--ins-line);
+}
+
+.data-table td {
+    color: #564f4b;
+    border-bottom: 1px solid var(--ins-line);
+}
+
+.data-table tbody tr:hover {
+    background: #fbf6f1;
+}
+
+/* 页签：胶囊形，选中用陶土实底 */
+.tab,
+.sub-tab {
+    background: #f5efe9;
+    color: #7d7169;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    letter-spacing: 0.4px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tab {
+    padding: 8px 20px;
+}
+
+.sub-tab {
+    padding: 6px 16px;
+}
+
+.tab:hover,
+.sub-tab:hover {
+    color: var(--ins-clay-dark);
+    background: #f2e9e1;
+}
+
+.tab.active,
+.sub-tab.active {
+    background: var(--ins-clay);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(191, 160, 145, 0.28);
+}
+
+/* 胶囊标签 */
+.badge {
+    background: var(--ins-blush-soft);
+    color: #9c7a6c;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+}
+
+.tag {
+    background: var(--ins-blush-soft);
+    color: #9c7a6c;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+/* 换成指引 / 线路示意 */
+.route-summary {
+    flex-wrap: wrap;
+    row-gap: 8px;
+}
+
+.route-summary strong {
+    white-space: nowrap;   /* 站名不拆成两行 */
+}
+
+.segment {
+    border-left: 3px solid var(--ins-clay);
+    padding: 16px 18px;
+}
+
+.segment-title {
+    color: #5c5049;
+    letter-spacing: 0.4px;
+}
+
+.seg-time {
+    color: var(--ins-ink-2);
+}
+
+.station-list li {
+    background: #fbf5f0;
+    border: 1px solid var(--ins-line);
+    border-radius: 999px;
+    color: #6f6157;
+}
+
+.line-item,
+.map-station {
+    background: #f5efe9;
+    border: 1px solid var(--ins-line);
+    border-radius: 999px;
+    color: #6f6157;
+}
+
+.line-spots {
+    color: var(--ins-ink-2);
+}
+
+/* 换乘站保留强调，但由深色实底改为浅胭脂底，避免整条线路图出现重色块 */
+.map-station.transfer {
+    background: #f8e9e2;
+    border-color: #edd0c5;
+    color: #9c6b58;
+    font-weight: 600;
+}
+
+.map-spot {
+    color: var(--ins-clay-dark);
+}
+
+/* 一日游动线 */
+.itinerary-box {
+    background: var(--ins-blush-soft);
+    border: 1px solid #f0e0d8;
+    border-radius: 16px;
+}
+
+.itin-index {
+    background: var(--ins-clay);
+    letter-spacing: 0;
+}
+
+.itin-arrow {
+    color: var(--ins-clay-dark);
+}
+
+/* 景点详情 */
+.spot-detail-img {
+    border-radius: 16px;
+    height: 360px;
+    box-shadow: 0 12px 28px rgba(178, 158, 146, 0.12);
+}
+
+.thumb {
+    border-radius: 10px;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.thumb:hover {
+    opacity: 1;
+}
+
+.thumb.active {
+    border-color: var(--ins-clay);
+    opacity: 1;
+}
+
+.detail-meta,
+.detail-desc p {
+    color: #564f4b;
+    line-height: 1.95;
+}
+
+.detail-title {
+    border-left: 3px solid var(--ins-blush);
+    color: #5c5049;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* 提示与空态：一律用柔和陶土，不用刺眼的告警红 */
+.flash {
+    background: #fbf0ee;
+    color: #a4635b;
+    border-left: 3px solid var(--ins-blush);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+}
+
+.route-empty {
+    color: #a8715f;
+    font-size: 13.5px;
+    letter-spacing: 0.3px;
+}
+
+.muted {
+    color: #b7a9a0;
+}
+
+.btn-link {
+    color: var(--ins-clay-dark);
+}
+
+/* 登录 / 注册：单页双模式 */
+.auth-wrap {
+    max-width: 380px;
+    margin: 8px auto 4px;
+}
+
+.auth-title {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-align: center;
+    color: var(--ins-ink);
+    margin-bottom: 8px;
+}
+
+.auth-sub {
+    text-align: center;
+    color: var(--ins-ink-2);
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    margin-bottom: 24px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--ins-sand);
+    border-radius: 999px;
+    margin-bottom: 24px;
+}
+
+.auth-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 9px 0;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    color: #8d857f;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.auth-tabs a.active {
+    background: var(--ins-card);
+    color: var(--ins-ink);
+    box-shadow: 0 2px 8px rgba(178, 158, 146, 0.16);
+}
+
+.auth-form {
+    max-width: none;
+    gap: 16px;
+    margin: 0;
+}
+
+.auth-form label {
+    font-size: 13px;
+    color: #7d7169;
+    letter-spacing: 0.4px;
+    gap: 8px;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.auth-form .hint {
+    font-size: 12px;
+    color: #a89b92;
+    letter-spacing: 0.2px;
 }
 
 @media (max-width: 640px) {
