@@ -61,6 +61,18 @@
                 padding: [8, 12],
                 textStyle: { color: '#4f4a46', fontSize: 12 },
                 formatter: function (p) {
+                    if (p.seriesName === '景点') {
+                        var d = p.data || {};
+                        var tip = '<b>' + p.name + '</b>';
+                        if (d.station) {
+                            tip += '<br/>最近地铁站：' + d.station;
+                        }
+                        if (d.approx) {
+                            tip += '<br/><span style="color:#a8867a">位置按最近地铁站标注</span>';
+                        }
+                        tip += '<br/><span style="color:#a8867a">点击查看景点详情</span>';
+                        return tip;
+                    }
                     if (p.seriesType === 'scatter') {
                         var lines = (p.data.lines || []).join(' / ');
                         return '<b>' + p.name + '</b>' + (lines ? '<br/>' + lines : '');
@@ -75,7 +87,7 @@
                 itemGap: 12,
                 icon: 'roundRect',
                 textStyle: { color: '#8d857f', fontSize: 11 },
-                data: data.lines.map(function (l) { return l.name; })
+                data: data.lines.map(function (l) { return l.name; }).concat(['景点'])
             },
             geo: {
                 map: 'nanjing',
@@ -123,6 +135,46 @@
             itemStyle: { color: '#fffdfb', borderColor: '#cbb0a3', borderWidth: 1.5 },
             emphasis: { scale: 1.6, itemStyle: { borderColor: '#a8867a' } }
         });
+
+        // 景点打点：图钉浮在站点之上，点击进详情页
+        if (data.spots && data.spots.length) {
+            option.series.push({
+                name: '景点',
+                type: 'scatter',
+                coordinateSystem: 'geo',
+                z: 7,
+                symbol: 'pin',
+                symbolSize: 14,
+                symbolOffset: [0, -8],
+                data: data.spots.map(function (s) {
+                    // 没有真实坐标、按最近地铁站定位的景点用浅色图钉，和精确位置区分开
+                    if (!s.approx) return s;
+                    return {
+                        id: s.id, name: s.name, value: s.value, approx: true, station: s.station,
+                        itemStyle: { color: '#d8c3b6', borderColor: '#fffdfb', borderWidth: 1, opacity: 0.95 }
+                    };
+                }),
+                itemStyle: {
+                    color: '#c09280',
+                    borderColor: '#fffdfb',
+                    borderWidth: 1,
+                    opacity: 0.92
+                },
+                emphasis: {
+                    scale: 1.25,
+                    itemStyle: { color: '#8f6152' },
+                    label: {
+                        show: true,
+                        position: 'top',
+                        distance: 4,
+                        formatter: '{b}',
+                        color: '#6f5347',
+                        fontSize: 11,
+                        fontWeight: 600
+                    }
+                }
+            });
+        }
 
         option.series.push({
             name: '换乘站',
@@ -196,7 +248,42 @@
 
         chart.setOption(option);
 
+        // 多个景点共用同一个最近站点时会完全重叠，按像素把一个点上的图钉散成小圆环
+        var spotBase = (data.spots || []).slice();
+        function fanOutSpots() {
+            if (!spotBase.length) return;
+            var groups = {};
+            spotBase.forEach(function (s, i) {
+                var key = s.value[0].toFixed(5) + ',' + s.value[1].toFixed(5);
+                (groups[key] = groups[key] || []).push(i);
+            });
+            var next = spotBase.map(function (s) {
+                return { id: s.id, name: s.name, value: s.value.slice(), approx: s.approx, station: s.station };
+            });
+            Object.keys(groups).forEach(function (key) {
+                var idx = groups[key];
+                if (idx.length < 2) return;
+                var center = chart.convertToPixel({ geoIndex: 0 }, spotBase[idx[0]].value);
+                if (!center) return;
+                var r = 10 + idx.length * 1.6;
+                idx.forEach(function (i, k) {
+                    var ang = (Math.PI * 2 * k) / idx.length - Math.PI / 2;
+                    var px = [center[0] + r * Math.cos(ang), center[1] + r * Math.sin(ang) * 0.85];
+                    var ll = chart.convertFromPixel({ geoIndex: 0 }, px);
+                    if (ll) next[i].value = ll;
+                });
+            });
+            chart.setOption({ series: [{ name: '景点', data: next }] });
+        }
+        fanOutSpots();
+
         chart.on('click', function (p) {
+            // 景点图钉直接进详情页，不参与起终点选择
+            if (p.seriesName === '景点') {
+                var sid = p.data && p.data.id;
+                if (sid) window.location.href = '/spot/' + sid;
+                return;
+            }
             if (p.seriesType !== 'scatter' || p.seriesName === '本次途经站点') return;
             var name = p.name;
             if (!name) return;
@@ -213,7 +300,10 @@
             if (picked.origin && picked.dest) go();
         });
 
-        window.addEventListener('resize', function () { chart.resize(); });
+        window.addEventListener('resize', function () {
+            chart.resize();
+            fanOutSpots();
+        });
         return chart;
     }
 
