@@ -74,7 +74,7 @@
     <input type="hidden" name="tab" value="query">
     <input type="hidden" name="transit" value="bus">
     <input type="hidden" name="city" value="{{ city_code }}">
-    <input type="text" name="keyword" value="{{ q_keyword }}" placeholder="输入公交线路，如：1路">
+    <input type="text" name="keyword" value="{{ q_keyword }}" placeholder="输入公交线路，如：{{ '29路' if city_code == 'xiamen' else '1路' }}">
     <button type="submit">搜索</button>
 </form>
 

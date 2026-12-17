@@ -42,8 +42,18 @@ def city_available(code):
 # 最短路直接以这套分钟数为代价，地铁与公交的差异体现在站间耗时上
 SUBWAY_MIN_PER_STATION = 2.5
 BUS_MIN_PER_STATION = 4
+BRT_MIN_PER_STATION = 2.4  # BRT 走专用道、站距大，比普通公交快
 TRANSFER_PENALTY_MIN = 6  # 每次换乘步行 + 等待
 WALK_MIN = 5  # 起点/终点到站点的步行预留
+
+
+def _bus_minutes(line_name, kind):
+    """按线路类型取站间耗时：BRT 用专用道速度，普通公交按路面速度。"""
+    if kind == "地铁":
+        return SUBWAY_MIN_PER_STATION
+    if line_name and "BRT" in line_name.upper():
+        return BRT_MIN_PER_STATION
+    return BUS_MIN_PER_STATION
 
 # 票价简化规则（南京公交/地铁起步价，毕设演示用）
 BUS_FARE = 2  # 公交统一 2 元
@@ -56,7 +66,7 @@ def _estimate_duration(segments, total_stations):
     minutes = WALK_MIN
     for seg in segments:
         n = max(len(seg["stations"]) - 1, 0)
-        minutes += n * (SUBWAY_MIN_PER_STATION if seg["kind"] == "地铁" else BUS_MIN_PER_STATION)
+        minutes += n * _bus_minutes(seg.get("line_name"), seg["kind"])
     transfer_count = len(segments) - 1
     minutes += transfer_count * TRANSFER_PENALTY_MIN
     return max(round(minutes), total_stations + 2)
@@ -132,7 +142,8 @@ def _build_graph(city_code="nanjing"):
                 adj.setdefault(name, {})
                 station_lines.setdefault(name, {})
             for i in range(len(names) - 1):
-                _add_edge(names[i], names[i + 1], key, bl.line_name, BUS_MIN_PER_STATION)
+                _add_edge(names[i], names[i + 1], key, bl.line_name,
+                          _bus_minutes(bl.line_name, "公交"))
 
     return station_lines, adj
 

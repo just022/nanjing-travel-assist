@@ -25,13 +25,13 @@
             {% else %}<span class="muted">—</span>{% endif %}
         </td>
         <td>
-            <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', origin=st) }}">设为起点</a>
-            <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', destination=st) }}">设为终点</a>
+            <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', city=city_code, origin=st) }}">设为起点</a>
+            <a class="btn-link" href="{{ url_for('route.route_index', tab='manual', city=city_code, destination=st) }}">设为终点</a>
         </td>
     </tr>
     {% endfor %}
     </tbody>
 </table>
 
-<p><a href="{{ url_for('route.route_index', tab='query', transit='bus') }}">← 返回公交列表</a></p>
+<p><a href="{{ url_for('route.route_index', tab='query', transit='bus', city=city_code) }}">← 返回{{ city_name }}公交列表</a></p>
 {% endblock %}

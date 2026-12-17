@@ -2,6 +2,7 @@
 # 兼容旧入口：出行查询已并入「出行规划」板块，这里做重定向；公交详情保留独立页。
 from flask import Blueprint, render_template, abort, redirect, request
 from services import bus_service, spot_service
+from services.route_service import get_city_name
 
 transit_bp = Blueprint("transit", __name__, url_prefix="/transit")
 
@@ -19,6 +20,9 @@ def bus_detail(line_id):
     line, stations = bus_service.get_bus_detail(line_id)
     if not line:
         abort(404)
-    station_spots = spot_service.station_to_spots()
+    # 站点周边景点按线路所属城市过滤，避免把南京景点挂到厦门公交站上
+    city_code = getattr(line, "city_code", None) or "nanjing"
+    station_spots = spot_service.station_to_spots(city_code=city_code)
     return render_template("bus_detail.html", line=line, stations=stations,
-                           station_spots=station_spots)
+                           station_spots=station_spots,
+                           city_code=city_code, city_name=get_city_name(city_code))
